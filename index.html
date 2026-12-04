@@ -13,7 +13,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <!-- Standard ISO-Compliant QR Matrix Library -->
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
   <style>
     :root {
@@ -32,6 +31,67 @@
       --shadow-hover: 0 16px 34px rgba(45, 38, 24, 0.12);
     }
 
+    /* VISITOR COLOR THEMES (Controlled by Admin Only) */
+    body.v-theme-dark {
+      --bg-cream: #121214;
+      --bg-cream-deep: #1b1b1f;
+      --card-surface: #1e1e23;
+      --card-border: #32323a;
+      --ring-bronze: #c59b5f;
+      --btn-dark: #c59b5f;
+      --btn-dark-hover: #d8ae70;
+      --accent-gold: #d4af7a;
+      --accent-teal: #5eead4;
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --shadow-soft: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --shadow-hover: 0 16px 36px rgba(0, 0, 0, 0.5);
+    }
+    body.v-theme-dark .btn-save-contact { color: #111111; }
+    body.v-theme-dark .social-card:hover { background: #26262c; }
+
+    body.v-theme-emerald {
+      --bg-cream: #f1f6f5;
+      --bg-cream-deep: #dfece9;
+      --card-surface: #ffffff;
+      --card-border: #c5dcd7;
+      --ring-bronze: #1f4e4e;
+      --btn-dark: #163c3c;
+      --btn-dark-hover: #0e2929;
+      --accent-gold: #2b6cb0;
+      --accent-teal: #163c3c;
+      --text-main: #102a2a;
+      --text-muted: #4a6b6b;
+    }
+
+    body.v-theme-royal {
+      --bg-cream: #f2f5fa;
+      --bg-cream-deep: #e2e8f4;
+      --card-surface: #ffffff;
+      --card-border: #cbd5e1;
+      --ring-bronze: #1e3a8a;
+      --btn-dark: #1e3a8a;
+      --btn-dark-hover: #172554;
+      --accent-gold: #b45309;
+      --accent-teal: #1e3a8a;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+    }
+
+    body.v-theme-terracotta {
+      --bg-cream: #faf4ef;
+      --bg-cream-deep: #f0e2d6;
+      --card-surface: #fffdfb;
+      --card-border: #e6cfc0;
+      --ring-bronze: #9c4a2b;
+      --btn-dark: #7c361c;
+      --btn-dark-hover: #5c2612;
+      --accent-gold: #9c4a2b;
+      --accent-teal: #7c361c;
+      --text-main: #2b1810;
+      --text-muted: #785547;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -43,7 +103,7 @@
     body {
       min-height: 100vh;
       background:
-        radial-gradient(circle at 15% 10%, #ffffff 0%, transparent 45%),
+        radial-gradient(circle at 15% 10%, rgba(255,255,255,0.45) 0%, transparent 45%),
         radial-gradient(circle at 85% 90%, var(--bg-cream-deep) 0%, transparent 50%),
         var(--bg-cream);
       color: var(--text-main);
@@ -52,6 +112,7 @@
       align-items: center;
       padding: 36px 18px 60px;
       overflow-x: hidden;
+      transition: background 0.35s ease, color 0.35s ease;
     }
 
     body::before {
@@ -59,8 +120,8 @@
       position: fixed;
       inset: 0;
       background-image:
-        linear-gradient(to right, rgba(154, 123, 79, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(154, 123, 79, 0.04) 1px, transparent 1px);
+        linear-gradient(to right, rgba(154, 123, 79, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(154, 123, 79, 0.05) 1px, transparent 1px);
       background-size: 38px 38px;
       pointer-events: none;
       z-index: 0;
@@ -74,6 +135,43 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      transition: all 0.3s ease;
+    }
+
+    /* VISITOR LAYOUT STYLES (Controlled by Admin Only) */
+    .wrapper.v-layout-glass {
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid var(--card-border);
+      border-radius: 32px;
+      padding: 28px 20px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .wrapper.v-layout-grid .social-stack {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .wrapper.v-layout-grid .social-card {
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      padding: 16px 12px;
+      min-height: 96px;
+    }
+    .wrapper.v-layout-grid .social-right {
+      flex-direction: column;
+      gap: 8px;
+    }
+    .wrapper.v-layout-grid .social-chevron {
+      display: none;
+    }
+
+    .wrapper.v-layout-pill .social-card {
+      border-radius: 999px;
+      padding: 10px 22px;
     }
 
     @keyframes popSpring {
@@ -146,11 +244,9 @@
       justify-content: center;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-      transition: transform 0.2s ease;
     }
 
     body.admin-mode .avatar-upload-badge { display: flex; }
-    .avatar-upload-badge:hover { transform: scale(1.12); }
 
     .profile-info {
       text-align: center;
@@ -202,18 +298,13 @@
       justify-content: center;
       gap: 10px;
       box-shadow: 0 12px 24px rgba(35, 35, 33, 0.2);
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, box-shadow 0.22s ease;
+      transition: transform 0.22s ease, background 0.2s ease;
     }
 
     .btn-save-contact:hover {
       background: var(--btn-dark-hover);
       transform: translateY(-2px);
-      box-shadow: 0 16px 30px rgba(35, 35, 33, 0.28);
     }
-
-    .btn-save-contact:active { transform: scale(0.97); }
 
     .btn-direct-call {
       width: 58px;
@@ -228,7 +319,7 @@
       text-decoration: none;
       box-shadow: var(--shadow-soft);
       flex-shrink: 0;
-      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.22s ease;
     }
 
     .btn-direct-call:hover {
@@ -236,7 +327,6 @@
       color: #ffffff;
       border-color: var(--btn-dark);
       transform: translateY(-2px) rotate(-8deg);
-      box-shadow: var(--shadow-hover);
     }
 
     .social-stack {
@@ -260,20 +350,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      position: relative;
-      overflow: hidden;
-      transition:
-        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.25s ease,
-        border-color 0.25s ease,
-        background-color 0.25s ease;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
     }
 
     .social-card:hover {
       transform: translateY(-3px) scale(1.012);
       box-shadow: var(--shadow-hover);
       border-color: var(--accent-gold);
-      background: #ffffff;
     }
 
     .social-right {
@@ -287,13 +370,13 @@
       width: 38px;
       height: 38px;
       border-radius: 11px;
-      background: rgba(35, 35, 33, 0.04);
+      background: rgba(154, 123, 79, 0.12);
       display: flex;
       align-items: center;
       justify-content: center;
       color: var(--btn-dark);
       flex-shrink: 0;
-      transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+      transition: all 0.25s ease;
     }
 
     .social-card:hover .social-icon-box {
@@ -316,31 +399,118 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.25s ease, color 0.25s ease;
       flex-shrink: 0;
     }
 
-    .social-card:hover .social-chevron {
-      transform: translateX(-5px);
-      color: var(--text-main);
-    }
-
-    /* ADMIN & QR STUDIO */
+    /* =========================================================================
+       ADMIN DRAWER (HIDDEN FROM VISITORS — VISIBLE ONLY IN ?admin=1)
+       ========================================================================= */
     .admin-drawer {
       display: none;
       width: 100%;
-      max-width: 880px;
+      max-width: 920px;
       margin-top: 32px;
       background: #ffffff;
-      border: 1.5px solid var(--card-border);
+      border: 1.5px solid #e5dec9;
       border-radius: 26px;
       padding: 24px;
-      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.08);
+      color: #1e1e1c;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.1);
       animation: popSpring 0.45s ease forwards;
       z-index: 2;
     }
 
     body.admin-mode .admin-drawer { display: block; }
+
+    /* Admin UI Layout Themes */
+    .admin-drawer.ui-dark {
+      background: #18181b;
+      border-color: #2e2e34;
+      color: #f4f4f5;
+    }
+    .admin-drawer.ui-dark .admin-header { border-bottom-color: #2e2e34; }
+    .admin-drawer.ui-dark .field-group label { color: #a1a1aa; }
+    .admin-drawer.ui-dark .field-group input,
+    .admin-drawer.ui-dark .field-group select,
+    .admin-drawer.ui-dark .link-edit-item {
+      background: #242429;
+      border-color: #36363e;
+      color: #f4f4f5;
+    }
+    .admin-drawer.ui-dark .qr-studio-box { background: #222226; border-color: #34343b; }
+    .admin-drawer.ui-dark .qr-tabs { background: #121215; }
+    .admin-drawer.ui-dark .qr-tab-btn { color: #a1a1aa; }
+    .admin-drawer.ui-dark .qr-tab-btn.active { background: #2e2e36; color: #ffffff; }
+    .admin-drawer.ui-dark .style-section-label { color: #d4d4d8; }
+    .admin-drawer.ui-dark .btn-sm { background: #27272a; border-color: #3f3f46; color: #f4f4f5; }
+    .admin-drawer.ui-dark .btn-sm-primary { background: #c59b5f; color: #111111; border-color: #c59b5f; }
+
+    .admin-drawer.ui-compact {
+      max-width: 520px;
+      border-radius: 32px;
+      background: #fcfbf7;
+      border: 2px solid #dcd3be;
+    }
+    .admin-drawer.ui-compact .admin-grid { grid-template-columns: 1fr; }
+    .admin-drawer.ui-compact .qr-studio-box { order: -1; background: #f3efe4; }
+
+    .admin-drawer.ui-glass {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+    }
+
+    /* Secret Visitor Counter Banner (Admin Only) */
+    .visitor-stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      background: linear-gradient(135deg, #1f4e4e, #143636);
+      color: #ffffff;
+      padding: 14px 16px;
+      border-radius: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 24px rgba(31, 78, 78, 0.18);
+    }
+
+    .stat-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      border-left: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .stat-cell:last-child { border-left: none; }
+    .stat-num { font-size: 1.35rem; font-weight: 900; color: #fde68a; }
+    .stat-lbl { font-size: 0.74rem; opacity: 0.9; }
+
+    .ui-theme-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: rgba(154, 123, 79, 0.08);
+      margin-bottom: 16px;
+    }
+
+    .ui-theme-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(154, 123, 79, 0.3);
+      background: #ffffff;
+      color: #1e1e1c;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ui-theme-chip.active {
+      background: #232321;
+      color: #ffffff;
+      border-color: #232321;
+    }
 
     .admin-header {
       display: flex;
@@ -349,13 +519,13 @@
       align-items: center;
       gap: 10px;
       padding-bottom: 14px;
-      border-bottom: 1px solid var(--card-border);
-      margin-bottom: 20px;
+      border-bottom: 1px solid #e5dec9;
+      margin-bottom: 16px;
     }
 
     .admin-badge {
-      background: rgba(31, 78, 78, 0.1);
-      color: var(--accent-teal);
+      background: rgba(31, 78, 78, 0.12);
+      color: #1f4e4e;
       padding: 4px 12px;
       border-radius: 999px;
       font-size: 0.78rem;
@@ -383,23 +553,74 @@
     .field-group label {
       font-size: 0.82rem;
       font-weight: 700;
-      color: var(--text-muted);
+      color: #6e6a5f;
     }
 
     .field-group input, .field-group select {
       width: 100%;
       padding: 10px 12px;
       border-radius: 12px;
-      border: 1.5px solid var(--card-border);
-      background: var(--bg-cream);
-      color: var(--text-main);
+      border: 1.5px solid #e5dec9;
+      background: #f7f5ef;
+      color: #1e1e1c;
       font-size: 0.88rem;
       outline: none;
     }
 
-    .field-group input:focus, .field-group select:focus {
-      border-color: var(--accent-gold);
+    .visitor-customizer-card {
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(154, 123, 79, 0.06);
+      border: 1.5px solid rgba(154, 123, 79, 0.25);
+      margin-bottom: 14px;
+    }
+
+    .v-theme-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+      margin-bottom: 10px;
+    }
+
+    .v-theme-btn {
+      padding: 7px 4px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .v-theme-btn.active {
+      border-color: #111111;
+      transform: scale(1.04);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+    }
+
+    .v-layout-grid-btns {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .v-layout-btn {
+      padding: 7px 6px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
       background: #ffffff;
+      color: #1e1e1c;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .v-layout-btn.active {
+      background: #232321;
+      color: #ffffff;
+      border-color: #232321;
     }
 
     .link-edit-item {
@@ -407,11 +628,11 @@
       grid-template-columns: 118px 1fr 1.2fr 36px;
       gap: 6px;
       align-items: center;
-      background: var(--bg-cream);
+      background: #f7f5ef;
       padding: 8px;
       border-radius: 12px;
       margin-bottom: 8px;
-      border: 1px solid var(--card-border);
+      border: 1px solid #e5dec9;
     }
 
     @media (max-width: 560px) {
@@ -421,9 +642,9 @@
     .btn-sm {
       padding: 8px 14px;
       border-radius: 11px;
-      border: 1.5px solid var(--card-border);
-      background: var(--bg-cream);
-      color: var(--text-main);
+      border: 1.5px solid #e5dec9;
+      background: #f7f5ef;
+      color: #1e1e1c;
       font-weight: 700;
       font-size: 0.82rem;
       cursor: pointer;
@@ -431,15 +652,15 @@
     }
 
     .btn-sm:hover {
-      background: var(--btn-dark);
+      background: #232321;
       color: #ffffff;
-      border-color: var(--btn-dark);
+      border-color: #232321;
     }
 
     .btn-sm-primary {
-      background: var(--btn-dark);
+      background: #232321;
       color: #ffffff;
-      border-color: var(--btn-dark);
+      border-color: #232321;
     }
 
     .btn-sm-danger {
@@ -496,7 +717,6 @@
       font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
 
     .qr-tab-btn.active {
@@ -512,9 +732,7 @@
       gap: 12px;
     }
 
-    .qr-tab-pane.active {
-      display: flex;
-    }
+    .qr-tab-pane.active { display: flex; }
 
     .style-section-label {
       font-size: 0.8rem;
@@ -541,19 +759,12 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .shape-tile:hover {
-      border-color: #94a3b8;
-      transform: translateY(-2px);
     }
 
     .shape-tile.active {
       background: #1f242d;
       color: #ffffff;
       border-color: #1f242d;
-      box-shadow: 0 6px 14px rgba(31, 36, 45, 0.22);
     }
 
     .theme-swatches {
@@ -574,17 +785,11 @@
       font-size: 0.78rem;
       font-weight: 700;
       color: #1e293b;
-      transition: all 0.18s ease;
-    }
-
-    .theme-swatch-btn:hover {
-      border-color: #94a3b8;
     }
 
     .theme-swatch-btn.active {
       border-color: #111111;
       background: #f8fafc;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
     }
 
     .swatch-dot {
@@ -600,7 +805,7 @@
       bottom: 22px;
       left: 50%;
       transform: translateX(-50%) translateY(80px);
-      background: var(--btn-dark);
+      background: #232321;
       color: #ffffff;
       padding: 10px 22px;
       border-radius: 999px;
@@ -622,7 +827,7 @@
   <input type="file" id="avatarFileInput" accept="image/*" style="display:none;" />
 
   <!-- VISITOR PUBLIC CARD VIEW -->
-  <div class="wrapper">
+  <div class="wrapper" id="visitorWrapper">
     <div class="avatar-shell" id="avatarShell">
       <div class="avatar-circle" id="avatarCircle">A</div>
       <button type="button" class="avatar-upload-badge" id="avatarUploadBtn" title="تغيير الصورة من الجهاز">
@@ -658,12 +863,12 @@
     <div class="social-stack" id="socialStack"></div>
   </div>
 
-  <!-- ADMIN & VISUAL QR STUDIO -->
+  <!-- ADMIN DRAWER (EXCLUSIVE TO ?admin=1) -->
   <section class="admin-drawer" id="adminDrawer">
     <div class="admin-header">
       <div>
-        <h2 style="font-size:1.1rem;">لوحة التحكم وتخصيص بطاقة الـ QR</h2>
-        <span style="font-size:0.8rem; color:var(--text-muted);">اختر شكل النقاط والزوايا واللون الجاهز بضغطة واحدة</span>
+        <h2 style="font-size:1.1rem;">لوحة تحكم المالك وتخصيص البطاقة</h2>
+        <span style="font-size:0.8rem; opacity:0.75;">جميع الإحصائيات وأدوات التصميم هنا تظهر لك وحدك</span>
       </div>
       <div style="display:flex; gap:8px; align-items:center;">
         <span class="admin-badge">وضع المالك ✓</span>
@@ -672,8 +877,54 @@
       </div>
     </div>
 
+    <!-- EXCLUSIVE QR SCAN COUNTER FOR ADMIN ONLY -->
+    <div class="visitor-stats-bar">
+      <div class="stat-cell">
+        <span class="stat-num" id="statTotalScans">...</span>
+        <span class="stat-lbl">إجمالي مسح الـ QR والزيارات</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-num" id="statTodayScans">...</span>
+        <span class="stat-lbl">زيارات اليوم</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-num" id="statLastScan">--:--</span>
+        <span class="stat-lbl">آخر مسح للبطاقة</span>
+      </div>
+    </div>
+
+    <!-- ADMIN PANEL LAYOUT SWITCHER -->
+    <div class="ui-theme-bar" id="adminUiPicker">
+      <strong style="font-size:0.8rem;">تصميم لوحة الأدمن:</strong>
+      <button type="button" class="ui-theme-chip active" data-ui="default">1. استوديو كلاسيك</button>
+      <button type="button" class="ui-theme-chip" data-ui="ui-dark">2. الوضع الليلي</button>
+      <button type="button" class="ui-theme-chip" data-ui="ui-compact">3. بطاقة مدمجة</button>
+      <button type="button" class="ui-theme-chip" data-ui="ui-glass">4. تصميم زجاجي</button>
+    </div>
+
     <div class="admin-grid">
+      <!-- Left/Right Inputs Column -->
       <div>
+        <!-- VISITOR PAGE THEME & LAYOUT CUSTOMIZER (ADMIN ONLY) -->
+        <div class="visitor-customizer-card">
+          <strong style="font-size:0.86rem; display:block; margin-bottom:4px;">🎨 تخصيص ألوان وتصميم صفحة الزوار (من الأدمن فقط):</strong>
+          <div style="font-size:0.75rem; opacity:0.8;">1. لون خلفية وبطاقات الزوار:</div>
+          <div class="v-theme-grid" id="visitorThemePicker">
+            <button type="button" class="v-theme-btn active" data-vtheme="default" style="background:#f7f5ef; color:#1e1e1c;">كريمي</button>
+            <button type="button" class="v-theme-btn" data-vtheme="v-theme-dark" style="background:#18181b; color:#f5efe2;">ليلي ذهبي</button>
+            <button type="button" class="v-theme-btn" data-vtheme="v-theme-emerald" style="background:#163c3c; color:#ffffff;">زمردي</button>
+            <button type="button" class="v-theme-btn" data-vtheme="v-theme-royal" style="background:#1e3a8a; color:#ffffff;">كحلي ملكي</button>
+            <button type="button" class="v-theme-btn" data-vtheme="v-theme-terracotta" style="background:#7c361c; color:#ffffff;">تيراكوتا</button>
+          </div>
+          <div style="font-size:0.75rem; opacity:0.8;">2. شكل وتخطيط أزرار الزوار:</div>
+          <div class="v-layout-grid-btns" id="visitorLayoutPicker">
+            <button type="button" class="v-layout-btn active" data-vlayout="default">قائمة كلاسيك</button>
+            <button type="button" class="v-layout-btn" data-vlayout="v-layout-grid">شبكة مربعات</button>
+            <button type="button" class="v-layout-btn" data-vlayout="v-layout-glass">إطار زجاجي</button>
+            <button type="button" class="v-layout-btn" data-vlayout="v-layout-pill">أزرار دائرية</button>
+          </div>
+        </div>
+
         <div class="field-group">
           <label>الاسم أسفل الصورة</label>
           <input type="text" id="editName" />
@@ -690,7 +941,7 @@
         </div>
 
         <div class="field-group">
-          <label>صورة البروفايل / اللوجو (تظهر تلقائياً في وسط الـ QR وأيقونة التطبيق)</label>
+          <label>صورة البروفايل / اللوجو (تظهر في البطاقة ووسط الـ QR)</label>
           <div style="display:flex; gap:8px;">
             <button type="button" class="btn-sm" id="adminUploadBtn" style="flex:1;">🖼️ رفع صورة من الجهاز</button>
             <button type="button" class="btn-sm btn-sm-danger" id="adminClearPhotoBtn">حذف الصورة</button>
@@ -704,9 +955,9 @@
 
         <div id="linksEditorList"></div>
 
-        <div class="field-group" style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--card-border);">
+        <div class="field-group" style="margin-top:10px;">
           <label>رابط تحديث سحابي اختياري (JSON URL)</label>
-          <input type="url" id="editRemoteJson" dir="ltr" placeholder="اتركه فارغاً أو ضع رابط JSON لتحديث الروابط عن بُعد" />
+          <input type="url" id="editRemoteJson" dir="ltr" placeholder="اتركه فارغاً أو ضع رابط JSON للتحديث عن بُعد" />
         </div>
 
         <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;">
@@ -715,6 +966,7 @@
         </div>
       </div>
 
+      <!-- QR Studio Column -->
       <div class="qr-studio-box">
         <div class="qr-poster-preview">
           <canvas id="qrPosterCanvas" width="800" height="1000"></canvas>
@@ -822,7 +1074,7 @@
 
         <div class="qr-tab-pane" id="tabLink">
           <div class="field-group" style="margin:0; text-align:right;">
-            <label>العبارة أسفل رمز QR:</label>
+            <label>العبارة داخل الإطار الملون أسفل الـ QR:</label>
             <input type="text" id="editQrBannerText" value="خش برجلك اليمين" />
           </div>
           <div class="field-group" style="margin:0; text-align:right;">
@@ -872,7 +1124,7 @@
       }
     };
 
-    const STORAGE_KEY = "ahmed_bauomy_dynamic_card_v5";
+    const STORAGE_KEY = "ahmed_bauomy_dynamic_card_v7";
     const IS_ADMIN_SESSION = new URLSearchParams(window.location.search).get("admin") === "1";
 
     const DEFAULT_STATE = {
@@ -882,6 +1134,9 @@
       avatar: "",
       publicUrl: "https://shengamyshengamyy-eng.github.io/My-QR-code-App/",
       remoteJsonUrl: "",
+      adminUiTheme: "default",
+      visitorTheme: "default",
+      visitorLayout: "default",
       qrBannerText: "خش برجلك اليمين",
       qrDarkColor: "#7c5d32",
       qrLightColor: "#fcfaf5",
@@ -916,7 +1171,7 @@
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2500);
+      setTimeout(() => t.classList.remove("show"), 2600);
     }
 
     function escapeHtml(s) {
@@ -927,6 +1182,73 @@
       const u = (raw || "").trim();
       if (!u) return "#";
       return /^(https?:|mailto:|tel:)/i.test(u) ? u : "https://" + u;
+    }
+
+    /* =========================================================================
+       QR SCAN & VISITOR COUNTER (LOGS VISITS SILENTLY, DISPLAYS IN ADMIN ONLY)
+       ========================================================================= */
+    const COUNTER_NS = "ahmed_bauomy_qr_card_2026";
+    const LOCAL_STATS_KEY = "ahmed_bauomy_local_scans_v1";
+
+    async function trackAndLoadQrScans() {
+      const todayKey = new Date().toISOString().slice(0, 10);
+      let localStats = { total: 0, date: todayKey, today: 0, lastTime: "--:--" };
+      try {
+        const raw = localStorage.getItem(LOCAL_STATS_KEY);
+        if (raw) localStats = { ...localStats, ...JSON.parse(raw) };
+      } catch (e) {}
+
+      if (localStats.date !== todayKey) {
+        localStats.date = todayKey;
+        localStats.today = 0;
+      }
+
+      if (!IS_ADMIN_SESSION) {
+        // Record public QR scan silently without showing anything to visitor
+        localStats.total += 1;
+        localStats.today += 1;
+        localStats.lastTime = new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+        try { localStorage.setItem(LOCAL_STATS_KEY, JSON.stringify(localStats)); } catch (e) {}
+        try {
+          await fetch(`https://api.counterapi.dev/v1/${COUNTER_NS}/total_scans/up`);
+          await fetch(`https://api.counterapi.dev/v1/${COUNTER_NS}/day_${todayKey}/up`);
+        } catch (e) {}
+        return;
+      }
+
+      // Admin Mode: Fetch live scan count and display exclusively in Admin Dashboard
+      let totalCount = localStats.total;
+      let todayCount = localStats.today;
+      try {
+        const [resTotal, resToday] = await Promise.all([
+          fetch(`https://api.counterapi.dev/v1/${COUNTER_NS}/total_scans`),
+          fetch(`https://api.counterapi.dev/v1/${COUNTER_NS}/day_${todayKey}`)
+        ]);
+        if (resTotal.ok) {
+          const d1 = await resTotal.json();
+          if (typeof d1.count === "number") totalCount = Math.max(totalCount, d1.count);
+        }
+        if (resToday.ok) {
+          const d2 = await resToday.json();
+          if (typeof d2.count === "number") todayCount = Math.max(todayCount, d2.count);
+        }
+      } catch (e) {}
+
+      document.getElementById("statTotalScans").textContent = totalCount;
+      document.getElementById("statTodayScans").textContent = todayCount;
+      document.getElementById("statLastScan").textContent = localStats.lastTime || "الآن";
+    }
+
+    function applyVisitorAppearance() {
+      document.body.classList.remove("v-theme-dark", "v-theme-emerald", "v-theme-royal", "v-theme-terracotta");
+      if (state.visitorTheme && state.visitorTheme !== "default") {
+        document.body.classList.add(state.visitorTheme);
+      }
+      const wrapper = document.getElementById("visitorWrapper");
+      wrapper.classList.remove("v-layout-grid", "v-layout-glass", "v-layout-pill");
+      if (state.visitorLayout && state.visitorLayout !== "default") {
+        wrapper.classList.add(state.visitorLayout);
+      }
     }
 
     function updateAppIconsFromAvatar() {
@@ -959,6 +1281,7 @@
     }
 
     function renderVisitorCard() {
+      applyVisitorAppearance();
       const avatarCircle = document.getElementById("avatarCircle");
       if (state.avatar) {
         avatarCircle.innerHTML = `<img src="${escapeHtml(state.avatar)}" alt="${escapeHtml(state.name)}" />`;
@@ -1025,7 +1348,7 @@
     });
 
     /* =========================================================================
-       ISO-STANDARD QR MATRIX GENERATOR (ERROR CORRECTION LEVEL H)
+       ISO-STANDARD QR MATRIX GENERATOR WITH STYLED BADGE FRAME FOR BANNER TEXT
        ========================================================================= */
     function getFixedTargetUrl() {
       if (state.publicUrl && state.publicUrl.trim()) {
@@ -1124,15 +1447,14 @@
       if (!matrix) return;
 
       const count = matrix.length;
-      const qrAreaSize = 560;
+      const qrAreaSize = 550;
       const qrStartX = (W - qrAreaSize) / 2;
-      const qrStartY = 105;
+      const qrStartY = 100;
       const cell = qrAreaSize / count;
 
       const centerX = W / 2;
       const centerY = qrStartY + qrAreaSize / 2;
-      // Safe center cutout radius (under 18% of QR area so Level H reads 100% reliably)
-      const badgeRadius = 64;
+      const badgeRadius = 62;
 
       ctx.fillStyle = dark;
       for (let r = 0; r < count; r++) {
@@ -1164,6 +1486,7 @@
       drawStyledFinderEye(ctx, qrStartX + (count - 7) * cell, qrStartY, cell, dark, light, markerBorder, markerCenter);
       drawStyledFinderEye(ctx, qrStartX, qrStartY + (count - 7) * cell, cell, dark, light, markerBorder, markerCenter);
 
+      // Center Avatar Circle
       ctx.save();
       ctx.beginPath();
       ctx.arc(centerX, centerY, badgeRadius, 0, Math.PI * 2);
@@ -1181,34 +1504,70 @@
         ctx.fillStyle = "#f7f5ef";
         ctx.fillRect(centerX - badgeRadius, centerY - badgeRadius, badgeRadius * 2, badgeRadius * 2);
         ctx.fillStyle = dark;
-        ctx.font = "900 56px 'Plus Jakarta Sans', 'Cairo', sans-serif";
+        ctx.font = "900 54px 'Plus Jakarta Sans', 'Cairo', sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText((state.name || "A").trim().charAt(0).toUpperCase(), centerX, centerY + 3);
       }
       ctx.restore();
 
+      // STYLED ICONIC COLORED FRAME / PILL BADGE FOR "خش برجلك اليمين"
       ctx.save();
-      ctx.strokeStyle = dark;
-      ctx.globalAlpha = 0.16;
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(140, 722);
-      ctx.lineTo(W - 140, 722);
-      ctx.stroke();
-      ctx.restore();
-
-      ctx.save();
-      ctx.fillStyle = dark;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      let fontSize = 72;
+      let fontSize = 54;
       ctx.font = `900 ${fontSize}px 'Cairo', 'Plus Jakarta Sans', sans-serif`;
-      while (ctx.measureText(bannerText).width > frameW - 70 && fontSize > 36) {
+      while (ctx.measureText(bannerText).width > frameW - 180 && fontSize > 30) {
         fontSize -= 2;
         ctx.font = `900 ${fontSize}px 'Cairo', 'Plus Jakarta Sans', sans-serif`;
       }
-      ctx.fillText(bannerText, W / 2, 822);
+
+      const textWidth = ctx.measureText(bannerText).width;
+      const iconBadgeW = 54;
+      const pillPadX = 44;
+      const pillW = Math.min(frameW - 60, textWidth + iconBadgeW + pillPadX * 2);
+      const pillH = 104;
+      const pillX = (W - pillW) / 2;
+      const pillY = 740;
+
+      // Soft Drop Shadow under Pill Badge
+      ctx.save();
+      ctx.shadowColor = "rgba(0, 0, 0, 0.14)";
+      ctx.shadowBlur = 18;
+      ctx.shadowOffsetY = 8;
+      roundRectPath(ctx, pillX, pillY, pillW, pillH, pillH / 2);
+      ctx.fillStyle = dark;
+      ctx.fill();
+      ctx.restore();
+
+      // Inner Decorative Double Border inside Pill
+      roundRectPath(ctx, pillX + 6, pillY + 6, pillW - 12, pillH - 12, (pillH - 12) / 2);
+      ctx.strokeStyle = light;
+      ctx.globalAlpha = 0.35;
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      // Circular Icon Emblem on the Right side of Pill
+      const emblemR = 30;
+      const emblemX = pillX + pillW - 52;
+      const emblemY = pillY + pillH / 2;
+      ctx.beginPath();
+      ctx.arc(emblemX, emblemY, emblemR, 0, Math.PI * 2);
+      ctx.fillStyle = light;
+      ctx.fill();
+
+      // Sparkle / Star Icon inside Emblem
+      ctx.fillStyle = dark;
+      ctx.font = "900 32px 'Cairo', sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦", emblemX, emblemY + 2);
+
+      // Banner Text inside Pill
+      ctx.fillStyle = light;
+      ctx.font = `900 ${fontSize}px 'Cairo', 'Plus Jakarta Sans', sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(bannerText, pillX + (pillW - 58) / 2, pillY + pillH / 2 + 2);
       ctx.restore();
     }
 
@@ -1227,7 +1586,25 @@
       }
     }
 
+    function applyAdminUiTheme(themeName) {
+      const drawer = document.getElementById("adminDrawer");
+      drawer.classList.remove("ui-dark", "ui-compact", "ui-glass");
+      if (themeName && themeName !== "default") {
+        drawer.classList.add(themeName);
+      }
+      document.querySelectorAll("#adminUiPicker .ui-theme-chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.ui === (themeName || "default"));
+      });
+    }
+
     function syncVisualPickersUI() {
+      applyAdminUiTheme(state.adminUiTheme || "default");
+      document.querySelectorAll("#visitorThemePicker .v-theme-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.vtheme === (state.visitorTheme || "default"));
+      });
+      document.querySelectorAll("#visitorLayoutPicker .v-layout-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.vlayout === (state.visitorLayout || "default"));
+      });
       document.querySelectorAll("#dotsPicker .shape-tile").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.val === state.qrDotsStyle);
       });
@@ -1270,6 +1647,7 @@
         row.querySelector(".ed-del").addEventListener("click", () => {
           state.links.splice(idx, 1);
           populateAdminForm();
+          renderVisitorCard();
         });
         list.appendChild(row);
       });
@@ -1297,6 +1675,34 @@
       document.body.classList.add("admin-mode");
       populateAdminForm();
       renderDynamicQR();
+
+      // Visitor Theme & Layout Pickers (Admin Only)
+      document.querySelectorAll("#visitorThemePicker .v-theme-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.visitorTheme = btn.dataset.vtheme;
+          syncVisualPickersUI();
+          saveState();
+          applyVisitorAppearance();
+        });
+      });
+
+      document.querySelectorAll("#visitorLayoutPicker .v-layout-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.visitorLayout = btn.dataset.vlayout;
+          syncVisualPickersUI();
+          saveState();
+          applyVisitorAppearance();
+        });
+      });
+
+      // Admin Layout Theme Switcher
+      document.querySelectorAll("#adminUiPicker .ui-theme-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.adminUiTheme = btn.dataset.ui;
+          applyAdminUiTheme(state.adminUiTheme);
+          saveState();
+        });
+      });
 
       document.querySelectorAll(".qr-tab-btn").forEach(tab => {
         tab.addEventListener("click", () => {
@@ -1364,7 +1770,7 @@
             saveState();
             renderVisitorCard();
             renderDynamicQR();
-            showToast("تم تحديث الصورة في البطاقة ووسط الـ QR وأيقونة التطبيق ✓");
+            showToast("تم تحديث الصورة في البطاقة ووسط الـ QR فوراً ✓");
           };
           img.src = ev.target.result;
         };
@@ -1403,7 +1809,7 @@
         saveState();
         renderVisitorCard();
         renderDynamicQR();
-        showToast("تم حفظ التعديلات وتحديث بطاقة الـ QR ✓");
+        showToast("تم حفظ التعديلات وتحديث المعاينة ✓");
       });
 
       ["input", "change"].forEach(evt => {
@@ -1439,7 +1845,7 @@
         a.download = "index.html";
         a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast("تم تصدير ملف index.html النهائي شاملاً كل اختياراتك ✓");
+        showToast("تم تصدير index.html النهائي — ارفعه على GitHub لتطبيق التعديلات للزوار ✓");
       });
     }
 
@@ -1449,13 +1855,16 @@
         const res = await fetch(state.remoteJsonUrl, { cache: "no-store" });
         if (res.ok) {
           const remoteData = await res.json();
-          state = { ...state, ...remoteData };
-          renderVisitorCard();
+          if (!IS_ADMIN_SESSION) {
+            state = { ...state, ...remoteData };
+            renderVisitorCard();
+          }
         }
       } catch (e) {}
     }
 
     renderVisitorCard();
+    trackAndLoadQrScans();
     if (IS_ADMIN_SESSION && document.fonts) {
       document.fonts.ready.then(() => renderDynamicQR());
     }
