@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <meta name="theme-color" content="#f7f5ef" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -31,7 +34,6 @@
       --shadow-hover: 0 16px 34px rgba(45, 38, 24, 0.12);
     }
 
-    /* VISITOR COLOR THEMES (Controlled by Admin Only) */
     body.v-theme-dark {
       --bg-cream: #121214;
       --bg-cream-deep: #1b1b1f;
@@ -138,7 +140,6 @@
       transition: all 0.3s ease;
     }
 
-    /* VISITOR LAYOUT STYLES (Controlled by Admin Only) */
     .wrapper.v-layout-glass {
       background: rgba(255, 255, 255, 0.25);
       backdrop-filter: blur(16px);
@@ -161,18 +162,9 @@
       padding: 16px 12px;
       min-height: 96px;
     }
-    .wrapper.v-layout-grid .social-right {
-      flex-direction: column;
-      gap: 8px;
-    }
-    .wrapper.v-layout-grid .social-chevron {
-      display: none;
-    }
-
-    .wrapper.v-layout-pill .social-card {
-      border-radius: 999px;
-      padding: 10px 22px;
-    }
+    .wrapper.v-layout-grid .social-right { flex-direction: column; gap: 8px; }
+    .wrapper.v-layout-grid .social-chevron { display: none; }
+    .wrapper.v-layout-pill .social-card { border-radius: 999px; padding: 10px 22px; }
 
     @keyframes popSpring {
       0% { opacity: 0; transform: translateY(24px) scale(0.94); }
@@ -402,9 +394,6 @@
       flex-shrink: 0;
     }
 
-    /* =========================================================================
-       ADMIN DRAWER (HIDDEN FROM VISITORS — VISIBLE ONLY IN ?admin=1)
-       ========================================================================= */
     .admin-drawer {
       display: none;
       width: 100%;
@@ -422,7 +411,6 @@
 
     body.admin-mode .admin-drawer { display: block; }
 
-    /* Admin UI Layout Themes */
     .admin-drawer.ui-dark {
       background: #18181b;
       border-color: #2e2e34;
@@ -455,12 +443,11 @@
     .admin-drawer.ui-compact .qr-studio-box { order: -1; background: #f3efe4; }
 
     .admin-drawer.ui-glass {
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.85);
       backdrop-filter: blur(18px);
       border: 1.5px solid rgba(255, 255, 255, 0.95);
     }
 
-    /* Secret Visitor Counter Banner (Admin Only) */
     .visitor-stats-bar {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -668,6 +655,14 @@
       color: #b91c1c;
       border-color: #fecaca;
       padding: 8px;
+    }
+
+    .cloud-sync-card {
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(31, 78, 78, 0.08);
+      border: 1.5px solid rgba(31, 78, 78, 0.3);
+      margin-top: 12px;
     }
 
     .qr-studio-box {
@@ -880,11 +875,11 @@
     <!-- EXCLUSIVE QR SCAN COUNTER FOR ADMIN ONLY -->
     <div class="visitor-stats-bar">
       <div class="stat-cell">
-        <span class="stat-num" id="statTotalScans">...</span>
+        <span class="stat-num" id="statTotalScans">0</span>
         <span class="stat-lbl">إجمالي مسح الـ QR والزيارات</span>
       </div>
       <div class="stat-cell">
-        <span class="stat-num" id="statTodayScans">...</span>
+        <span class="stat-num" id="statTodayScans">0</span>
         <span class="stat-lbl">زيارات اليوم</span>
       </div>
       <div class="stat-cell">
@@ -903,9 +898,8 @@
     </div>
 
     <div class="admin-grid">
-      <!-- Left/Right Inputs Column -->
       <div>
-        <!-- VISITOR PAGE THEME & LAYOUT CUSTOMIZER (ADMIN ONLY) -->
+        <!-- VISITOR PAGE THEME & LAYOUT CUSTOMIZER -->
         <div class="visitor-customizer-card">
           <strong style="font-size:0.86rem; display:block; margin-bottom:4px;">🎨 تخصيص ألوان وتصميم صفحة الزوار (من الأدمن فقط):</strong>
           <div style="font-size:0.75rem; opacity:0.8;">1. لون خلفية وبطاقات الزوار:</div>
@@ -955,14 +949,20 @@
 
         <div id="linksEditorList"></div>
 
-        <div class="field-group" style="margin-top:10px;">
-          <label>رابط تحديث سحابي اختياري (JSON URL)</label>
-          <input type="url" id="editRemoteJson" dir="ltr" placeholder="اتركه فارغاً أو ضع رابط JSON للتحديث عن بُعد" />
+        <!-- DIRECT CLOUD SYNC BOX (PRE-CONFIGURED WITH YOUR NPOINT API) -->
+        <div class="cloud-sync-card">
+          <strong style="font-size:0.85rem; display:block; margin-bottom:4px;">☁️ المزامنة السحابية الفورية (مربوطة وجاهزة ✓):</strong>
+          <div class="field-group" style="margin-bottom:6px;">
+            <input type="url" id="editRemoteJson" dir="ltr" value="https://api.npoint.io/b74642977146aeda571a" />
+          </div>
+          <span style="font-size:0.74rem; opacity:0.82; display:block;">
+            الرابط السحابي مُضاف وجاهز. أي تعديل تضغط بعده <b>"حفظ ونشر للزوار فوراً"</b> يظهر لجميع الزوار تلقائياً.
+          </span>
         </div>
 
         <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;">
-          <button type="button" class="btn-sm btn-sm-primary" id="saveAllBtn" style="flex:1;">✅ حفظ التعديلات</button>
-          <button type="button" class="btn-sm" id="exportHtmlBtn">💾 تصدير ملف index.html النهائي</button>
+          <button type="button" class="btn-sm btn-sm-primary" id="saveAllBtn" style="flex:1; height:44px;">✅ حفظ ونشر التعديلات للزوار فوراً</button>
+          <button type="button" class="btn-sm" id="exportHtmlBtn">💾 تصدير index.html النظيف</button>
         </div>
       </div>
 
@@ -1092,7 +1092,7 @@
 
   <div class="toast" id="toast">تم بنجاح!</div>
 
-  <script>
+  <script id="appLogicScript">
     const PLATFORM_ICONS = {
       whatsapp: {
         label: "واتساب",
@@ -1124,16 +1124,17 @@
       }
     };
 
-    const STORAGE_KEY = "ahmed_bauomy_dynamic_card_v7";
+    const STORAGE_KEY = "ahmed_bauomy_dynamic_card_v9";
     const IS_ADMIN_SESSION = new URLSearchParams(window.location.search).get("admin") === "1";
 
+    /*__DEFAULT_STATE_START__*/
     const DEFAULT_STATE = {
       name: "Ahmed Bauomy Husein",
       role: "مهندس ديكور • Interior Designer",
       phone: "+201093500097",
       avatar: "",
       publicUrl: "https://shengamyshengamyy-eng.github.io/My-QR-code-App/",
-      remoteJsonUrl: "",
+      remoteJsonUrl: "https://api.npoint.io/b74642977146aeda571a",
       adminUiTheme: "default",
       visitorTheme: "default",
       visitorLayout: "default",
@@ -1150,12 +1151,20 @@
         { platform: "youtube", title: "قناة يوتيوب • YouTube", url: "https://youtube.com" }
       ]
     };
+    /*__DEFAULT_STATE_END__*/
 
     function loadState() {
       if (!IS_ADMIN_SESSION) return structuredClone(DEFAULT_STATE);
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) return { ...DEFAULT_STATE, ...JSON.parse(saved) };
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return {
+            ...DEFAULT_STATE,
+            ...parsed,
+            remoteJsonUrl: parsed.remoteJsonUrl || DEFAULT_STATE.remoteJsonUrl
+          };
+        }
       } catch (e) {}
       return structuredClone(DEFAULT_STATE);
     }
@@ -1167,11 +1176,26 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
+    async function pushStateToCloud() {
+      const endpoint = (state.remoteJsonUrl || DEFAULT_STATE.remoteJsonUrl || "").trim();
+      if (!endpoint) return false;
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(state)
+        });
+        return res.ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
     function showToast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2600);
+      setTimeout(() => t.classList.remove("show"), 2800);
     }
 
     function escapeHtml(s) {
@@ -1184,9 +1208,6 @@
       return /^(https?:|mailto:|tel:)/i.test(u) ? u : "https://" + u;
     }
 
-    /* =========================================================================
-       QR SCAN & VISITOR COUNTER (LOGS VISITS SILENTLY, DISPLAYS IN ADMIN ONLY)
-       ========================================================================= */
     const COUNTER_NS = "ahmed_bauomy_qr_card_2026";
     const LOCAL_STATS_KEY = "ahmed_bauomy_local_scans_v1";
 
@@ -1204,7 +1225,6 @@
       }
 
       if (!IS_ADMIN_SESSION) {
-        // Record public QR scan silently without showing anything to visitor
         localStats.total += 1;
         localStats.today += 1;
         localStats.lastTime = new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
@@ -1216,7 +1236,6 @@
         return;
       }
 
-      // Admin Mode: Fetch live scan count and display exclusively in Admin Dashboard
       let totalCount = localStats.total;
       let todayCount = localStats.today;
       try {
@@ -1347,9 +1366,6 @@
       showToast("جاري فتح بطاقة جهة الاتصال لحفظها في هاتفك ✓");
     });
 
-    /* =========================================================================
-       ISO-STANDARD QR MATRIX GENERATOR WITH STYLED BADGE FRAME FOR BANNER TEXT
-       ========================================================================= */
     function getFixedTargetUrl() {
       if (state.publicUrl && state.publicUrl.trim()) {
         return normalizeUrl(state.publicUrl).split("?")[0].split("#")[0];
@@ -1486,7 +1502,6 @@
       drawStyledFinderEye(ctx, qrStartX + (count - 7) * cell, qrStartY, cell, dark, light, markerBorder, markerCenter);
       drawStyledFinderEye(ctx, qrStartX, qrStartY + (count - 7) * cell, cell, dark, light, markerBorder, markerCenter);
 
-      // Center Avatar Circle
       ctx.save();
       ctx.beginPath();
       ctx.arc(centerX, centerY, badgeRadius, 0, Math.PI * 2);
@@ -1511,7 +1526,6 @@
       }
       ctx.restore();
 
-      // STYLED ICONIC COLORED FRAME / PILL BADGE FOR "خش برجلك اليمين"
       ctx.save();
       let fontSize = 54;
       ctx.font = `900 ${fontSize}px 'Cairo', 'Plus Jakarta Sans', sans-serif`;
@@ -1521,14 +1535,12 @@
       }
 
       const textWidth = ctx.measureText(bannerText).width;
-      const iconBadgeW = 54;
       const pillPadX = 44;
-      const pillW = Math.min(frameW - 60, textWidth + iconBadgeW + pillPadX * 2);
+      const pillW = Math.min(frameW - 60, textWidth + 54 + pillPadX * 2);
       const pillH = 104;
       const pillX = (W - pillW) / 2;
       const pillY = 740;
 
-      // Soft Drop Shadow under Pill Badge
       ctx.save();
       ctx.shadowColor = "rgba(0, 0, 0, 0.14)";
       ctx.shadowBlur = 18;
@@ -1538,7 +1550,6 @@
       ctx.fill();
       ctx.restore();
 
-      // Inner Decorative Double Border inside Pill
       roundRectPath(ctx, pillX + 6, pillY + 6, pillW - 12, pillH - 12, (pillH - 12) / 2);
       ctx.strokeStyle = light;
       ctx.globalAlpha = 0.35;
@@ -1546,7 +1557,6 @@
       ctx.stroke();
       ctx.globalAlpha = 1;
 
-      // Circular Icon Emblem on the Right side of Pill
       const emblemR = 30;
       const emblemX = pillX + pillW - 52;
       const emblemY = pillY + pillH / 2;
@@ -1555,14 +1565,12 @@
       ctx.fillStyle = light;
       ctx.fill();
 
-      // Sparkle / Star Icon inside Emblem
       ctx.fillStyle = dark;
       ctx.font = "900 32px 'Cairo', sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText("✦", emblemX, emblemY + 2);
 
-      // Banner Text inside Pill
       ctx.fillStyle = light;
       ctx.font = `900 ${fontSize}px 'Cairo', 'Plus Jakarta Sans', sans-serif`;
       ctx.textAlign = "center";
@@ -1626,7 +1634,7 @@
       document.getElementById("editRole").value = state.role || "";
       document.getElementById("editPhone").value = state.phone || "";
       document.getElementById("editPublicUrl").value = state.publicUrl || "";
-      document.getElementById("editRemoteJson").value = state.remoteJsonUrl || "";
+      document.getElementById("editRemoteJson").value = state.remoteJsonUrl || DEFAULT_STATE.remoteJsonUrl;
       document.getElementById("editQrBannerText").value = state.qrBannerText || "خش برجلك اليمين";
       syncVisualPickersUI();
 
@@ -1658,7 +1666,7 @@
       state.role = document.getElementById("editRole").value.trim();
       state.phone = document.getElementById("editPhone").value.trim();
       state.publicUrl = document.getElementById("editPublicUrl").value.trim();
-      state.remoteJsonUrl = document.getElementById("editRemoteJson").value.trim();
+      state.remoteJsonUrl = document.getElementById("editRemoteJson").value.trim() || DEFAULT_STATE.remoteJsonUrl;
       state.qrBannerText = document.getElementById("editQrBannerText").value.trim() || "خش برجلك اليمين";
 
       const updated = [];
@@ -1676,7 +1684,6 @@
       populateAdminForm();
       renderDynamicQR();
 
-      // Visitor Theme & Layout Pickers (Admin Only)
       document.querySelectorAll("#visitorThemePicker .v-theme-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           state.visitorTheme = btn.dataset.vtheme;
@@ -1695,7 +1702,6 @@
         });
       });
 
-      // Admin Layout Theme Switcher
       document.querySelectorAll("#adminUiPicker .ui-theme-chip").forEach(btn => {
         btn.addEventListener("click", () => {
           state.adminUiTheme = btn.dataset.ui;
@@ -1759,18 +1765,18 @@
           const img = new Image();
           img.onload = () => {
             const canvas = document.createElement("canvas");
-            canvas.width = 400;
-            canvas.height = 400;
+            canvas.width = 260;
+            canvas.height = 260;
             const ctx = canvas.getContext("2d");
             ctx.fillStyle = "#ffffff";
-            ctx.fillRect(0, 0, 400, 400);
+            ctx.fillRect(0, 0, 260, 260);
             const s = Math.min(img.width, img.height);
-            ctx.drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 400, 400);
-            state.avatar = canvas.toDataURL("image/png");
+            ctx.drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 260, 260);
+            state.avatar = canvas.toDataURL("image/jpeg", 0.85);
             saveState();
             renderVisitorCard();
             renderDynamicQR();
-            showToast("تم تحديث الصورة في البطاقة ووسط الـ QR فوراً ✓");
+            showToast("تم تحديث الصورة في المعاينة — اضغط حفظ ونشر للزوار ✓");
           };
           img.src = ev.target.result;
         };
@@ -1794,7 +1800,7 @@
       });
 
       document.getElementById("previewVisitorBtn").addEventListener("click", () => {
-        const visitorUrl = window.location.href.split("?")[0].split("#")[0];
+        const visitorUrl = window.location.href.split("?")[0].split("#")[0] + "?t=" + Date.now();
         window.open(visitorUrl, "_blank");
       });
 
@@ -1804,12 +1810,18 @@
         populateAdminForm();
       });
 
-      document.getElementById("saveAllBtn").addEventListener("click", () => {
+      document.getElementById("saveAllBtn").addEventListener("click", async () => {
         collectAdminForm();
         saveState();
         renderVisitorCard();
         renderDynamicQR();
-        showToast("تم حفظ التعديلات وتحديث المعاينة ✓");
+        showToast("جاري نشر التعديلات للسحابة للزوار...");
+        const ok = await pushStateToCloud();
+        if (ok) {
+          showToast("تم النشر السحابي بنجاح! التعديل يظهر للزوار الآن ✓");
+        } else {
+          showToast("تم الحفظ محلياً — تعذر الاتصال بالسحابة حالياً");
+        }
       });
 
       ["input", "change"].forEach(evt => {
@@ -1832,32 +1844,46 @@
         a.click();
       });
 
-      document.getElementById("exportHtmlBtn").addEventListener("click", () => {
+      document.getElementById("exportHtmlBtn").addEventListener("click", async () => {
         collectAdminForm();
         saveState();
-        let html = document.documentElement.outerHTML;
-        html = html.replace(/class="admin-mode"/g, "");
-        html = html.replace(/const DEFAULT_STATE = \{[\s\S]*?\n    \};/, `const DEFAULT_STATE = ${JSON.stringify(state)};`);
-        const blob = new Blob(["<!DOCTYPE html>\n" + html], { type: "text/html;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "index.html";
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast("تم تصدير index.html النهائي — ارفعه على GitHub لتطبيق التعديلات للزوار ✓");
+        try {
+          const res = await fetch(window.location.href.split("?")[0], { cache: "no-store" });
+          let rawHtml = await res.text();
+          rawHtml = rawHtml.replace(
+            /\/\*__DEFAULT_STATE_START__\*\/[\s\S]*?\/\*__DEFAULT_STATE_END__\*\//,
+            `/*__DEFAULT_STATE_START__*/\n    const DEFAULT_STATE = ${JSON.stringify(state)};\n    /*__DEFAULT_STATE_END__*/`
+          );
+          const blob = new Blob([rawHtml], { type: "text/html;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "index.html";
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast("تم تصدير index.html النظيف بنجاح ✓");
+        } catch (err) {
+          showToast("تم حفظ بياناتك في السحابة تلقائياً عبر زر الحفظ الأخضر");
+        }
       });
     }
 
     async function syncRemoteConfigIfSet() {
-      if (!state.remoteJsonUrl) return;
+      const endpoint = (state.remoteJsonUrl || DEFAULT_STATE.remoteJsonUrl || "").trim();
+      if (!endpoint) return;
       try {
-        const res = await fetch(state.remoteJsonUrl, { cache: "no-store" });
+        const sep = endpoint.includes("?") ? "&" : "?";
+        const res = await fetch(`${endpoint}${sep}nocache=${Date.now()}`, { cache: "no-store" });
         if (res.ok) {
           const remoteData = await res.json();
-          if (!IS_ADMIN_SESSION) {
+          // Ignore default npoint template object unless it contains valid card state
+          if (remoteData && typeof remoteData === "object" && typeof remoteData.name === "string" && Array.isArray(remoteData.links)) {
             state = { ...state, ...remoteData };
             renderVisitorCard();
+            if (IS_ADMIN_SESSION) {
+              populateAdminForm();
+              renderDynamicQR();
+            }
           }
         }
       } catch (e) {}
