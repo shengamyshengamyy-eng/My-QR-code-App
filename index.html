@@ -858,7 +858,7 @@
     <div class="social-stack" id="socialStack"></div>
   </div>
 
-  <!-- ADMIN DRAWER (EXCLUSIVE TO ?admin=1) -->
+  <!-- ADMIN DRAWER (EXCLUSIVE TO ?admin=1; GitHub token required to publish) -->
   <section class="admin-drawer" id="adminDrawer">
     <div class="admin-header">
       <div>
@@ -949,15 +949,22 @@
 
         <div id="linksEditorList"></div>
 
-        <!-- DIRECT CLOUD SYNC BOX (PRE-CONFIGURED WITH YOUR NPOINT API) -->
+        <!-- DIRECT PUBLISHING TO THE EXISTING GITHUB PAGES REPOSITORY -->
         <div class="cloud-sync-card">
-          <strong style="font-size:0.85rem; display:block; margin-bottom:4px;">☁️ المزامنة السحابية الفورية (مربوطة وجاهزة ✓):</strong>
+          <strong style="font-size:0.85rem; display:block; margin-bottom:8px;">🚀 النشر المباشر إلى GitHub Pages</strong>
           <div class="field-group" style="margin-bottom:6px;">
-            <input type="url" id="editRemoteJson" dir="ltr" value="https://api.npoint.io/b74642977146aeda571a" />
+            <label for="githubTokenInput">مفتاح GitHub للنشر (Fine-grained Personal Access Token)</label>
+            <input type="password" id="githubTokenInput" dir="ltr" autocomplete="off" spellcheck="false" placeholder="github_pat_..." />
           </div>
-          <span style="font-size:0.74rem; opacity:0.82; display:block;">
-            الرابط السحابي مُضاف وجاهز. أي تعديل تضغط بعده <b>"حفظ ونشر للزوار فوراً"</b> يظهر لجميع الزوار تلقائياً.
-          </span>
+          <div style="font-size:0.74rem; line-height:1.8; opacity:0.9;">
+            أنشئ مفتاحاً من GitHub واختر المستودع <b dir="ltr">My-QR-code-App</b> فقط، ثم امنحه صلاحية <b>Contents: Read and write</b> دون صلاحيات أخرى. المفتاح لا يُحفظ في التخزين المحلي ولا يُضاف إلى ملف الموقع؛ ستحتاج إلى إدخاله مجدداً عند فتح لوحة الإدارة من جديد.
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; margin-top:8px; flex-wrap:wrap;">
+            <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" style="font-size:0.78rem; font-weight:700; color:#1f4e4e;">إنشاء مفتاح GitHub</a>
+            <button type="button" class="btn-sm" id="clearGithubTokenBtn">مسح المفتاح من الجلسة</button>
+          </div>
+          <div style="font-size:0.72rem; line-height:1.7; margin-top:7px; opacity:0.82;">تنبيه أمني: رابط <b dir="ltr">?admin=1</b> ليس تسجيل دخول؛ لا تترك جلسة الإدارة مفتوحة على جهاز مشترك، ولا تشارك مفتاح GitHub.</div>
+          <div id="githubPublishStatus" role="status" aria-live="polite" style="font-size:0.76rem; line-height:1.7; margin-top:8px;">بعد إدخال المفتاح اضغط «حفظ ونشر». سيتم تحديث ملف الموقع نفسه، وقد يحتاج GitHub Pages إلى بعض الوقت لإظهار النسخة الجديدة.</div>
         </div>
 
         <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;">
@@ -1124,7 +1131,10 @@
       }
     };
 
-    const STORAGE_KEY = "ahmed_bauomy_dynamic_card_v9";
+    const STORAGE_KEY = "ahmed_bauomy_dynamic_card_v10_draft";
+    const GITHUB_OWNER = "shengamyshengamyy-eng";
+    const GITHUB_REPO = "My-QR-code-App";
+    const GITHUB_FILE_PATH = "index.html";
     const IS_ADMIN_SESSION = new URLSearchParams(window.location.search).get("admin") === "1";
 
     /*__DEFAULT_STATE_START__*/
@@ -1134,7 +1144,6 @@
       phone: "+201093500097",
       avatar: "",
       publicUrl: "https://shengamyshengamyy-eng.github.io/My-QR-code-App/",
-      remoteJsonUrl: "https://api.npoint.io/b74642977146aeda571a",
       adminUiTheme: "default",
       visitorTheme: "default",
       visitorLayout: "default",
@@ -1144,6 +1153,7 @@
       qrDotsStyle: "square",
       qrMarkerBorder: "rounded",
       qrMarkerCenter: "dot",
+      publishedAt: 0,
       links: [
         { platform: "whatsapp", title: "تواصل عبر واتساب", url: "https://wa.me/201093500097" },
         { platform: "instagram", title: "إنستغرام • Instagram", url: "https://instagram.com" },
@@ -1153,42 +1163,119 @@
     };
     /*__DEFAULT_STATE_END__*/
 
+    function cloneDefaultState() {
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
     function loadState() {
-      if (!IS_ADMIN_SESSION) return structuredClone(DEFAULT_STATE);
+      if (!IS_ADMIN_SESSION) return cloneDefaultState();
+      // Restore only drafts created after the currently deployed version.
+      // Old v9 localStorage data is intentionally ignored so it cannot overwrite newer published data.
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          return {
-            ...DEFAULT_STATE,
-            ...parsed,
-            remoteJsonUrl: parsed.remoteJsonUrl || DEFAULT_STATE.remoteJsonUrl
-          };
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (saved && saved.__localDraft === true && saved.data &&
+            Number(saved.savedAt || 0) > Number(DEFAULT_STATE.publishedAt || 0)) {
+          return { ...cloneDefaultState(), ...saved.data };
         }
       } catch (e) {}
-      return structuredClone(DEFAULT_STATE);
+      return cloneDefaultState();
     }
 
     let state = loadState();
 
     function saveState() {
       if (!IS_ADMIN_SESSION) return;
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          __localDraft: true,
+          savedAt: Date.now(),
+          data: state
+        }));
+      } catch (e) {}
     }
 
-    async function pushStateToCloud() {
-      const endpoint = (state.remoteJsonUrl || DEFAULT_STATE.remoteJsonUrl || "").trim();
-      if (!endpoint) return false;
-      try {
-        const res = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(state)
-        });
-        return res.ok;
-      } catch (e) {
-        return false;
+    function githubAuthHeaders(token) {
+      return {
+        "Accept": "application/vnd.github+json",
+        "Authorization": `Bearer ${token}`,
+        "X-GitHub-Api-Version": "2026-03-10"
+      };
+    }
+
+    async function githubApiJson(url, options) {
+      const response = await fetch(url, options);
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        const detail = payload && payload.message ? payload.message : `HTTP ${response.status}`;
+        throw new Error(`GitHub رفض الطلب (${response.status}): ${detail}`);
       }
+      return payload;
+    }
+
+    function decodeBase64Utf8(base64) {
+      const binary = atob(String(base64 || "").replace(/\s/g, ""));
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return new TextDecoder("utf-8").decode(bytes);
+    }
+
+    function encodeBase64Utf8(value) {
+      const bytes = new TextEncoder().encode(value);
+      let binary = "";
+      const chunkSize = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+      }
+      return btoa(binary);
+    }
+
+    function updateDefaultStateInHtml(sourceHtml, nextState) {
+      const marker = /\/\*__DEFAULT_STATE_START__\*\/[\s\S]*?\/\*__DEFAULT_STATE_END__\*\//;
+      if (!marker.test(sourceHtml)) {
+        throw new Error("لم أجد علامات DEFAULT_STATE داخل index.html. تأكد أن النسخة المرفوعة هي النسخة المصححة.");
+      }
+      const safeJson = JSON.stringify(nextState)
+        .replace(/</g, "\\u003c")
+        .replace(/\u2028/g, "\\u2028")
+        .replace(/\u2029/g, "\\u2029");
+      return sourceHtml.replace(
+        marker,
+        `/*__DEFAULT_STATE_START__*/\n    const DEFAULT_STATE = ${safeJson};\n    /*__DEFAULT_STATE_END__*/`
+      );
+    }
+
+    async function publishStateToGitHub(token) {
+      if (!token) throw new Error("أدخل مفتاح GitHub أولاً.");
+
+      const repoUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}`;
+      const repo = await githubApiJson(repoUrl, { headers: githubAuthHeaders(token) });
+      const branch = repo.default_branch;
+      if (!branch) throw new Error("تعذر تحديد الفرع الافتراضي للمستودع.");
+
+      const contentsUrl = `${repoUrl}/contents/${GITHUB_FILE_PATH}?ref=${encodeURIComponent(branch)}`;
+      const currentFile = await githubApiJson(contentsUrl, { headers: githubAuthHeaders(token) });
+      if (!currentFile.sha || !currentFile.content) {
+        throw new Error("لم أستطع قراءة index.html من GitHub. تأكد من صلاحية Contents: Read and write.");
+      }
+
+      const sourceHtml = decodeBase64Utf8(currentFile.content);
+      const publishState = { ...state, publishedAt: Date.now() };
+      const updatedHtml = updateDefaultStateInHtml(sourceHtml, publishState);
+
+      const savedFile = await githubApiJson(`${repoUrl}/contents/${GITHUB_FILE_PATH}`, {
+        method: "PUT",
+        headers: { ...githubAuthHeaders(token), "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: "Update digital business card from admin panel",
+          content: encodeBase64Utf8(updatedHtml),
+          sha: currentFile.sha,
+          branch
+        })
+      });
+
+      state = publishState;
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      return { branch, commitUrl: savedFile.commit && savedFile.commit.html_url };
     }
 
     function showToast(msg) {
@@ -1634,7 +1721,6 @@
       document.getElementById("editRole").value = state.role || "";
       document.getElementById("editPhone").value = state.phone || "";
       document.getElementById("editPublicUrl").value = state.publicUrl || "";
-      document.getElementById("editRemoteJson").value = state.remoteJsonUrl || DEFAULT_STATE.remoteJsonUrl;
       document.getElementById("editQrBannerText").value = state.qrBannerText || "خش برجلك اليمين";
       syncVisualPickersUI();
 
@@ -1666,7 +1752,6 @@
       state.role = document.getElementById("editRole").value.trim();
       state.phone = document.getElementById("editPhone").value.trim();
       state.publicUrl = document.getElementById("editPublicUrl").value.trim();
-      state.remoteJsonUrl = document.getElementById("editRemoteJson").value.trim() || DEFAULT_STATE.remoteJsonUrl;
       state.qrBannerText = document.getElementById("editQrBannerText").value.trim() || "خش برجلك اليمين";
 
       const updated = [];
@@ -1810,17 +1895,42 @@
         populateAdminForm();
       });
 
+      document.getElementById("clearGithubTokenBtn").addEventListener("click", () => {
+        document.getElementById("githubTokenInput").value = "";
+        showToast("تم مسح مفتاح GitHub من جلسة المتصفح");
+      });
+
       document.getElementById("saveAllBtn").addEventListener("click", async () => {
+        const saveButton = document.getElementById("saveAllBtn");
+        const status = document.getElementById("githubPublishStatus");
+        const token = document.getElementById("githubTokenInput").value.trim();
+        if (!token) {
+          showToast("أدخل مفتاح GitHub قبل النشر");
+          document.getElementById("githubTokenInput").focus();
+          return;
+        }
+
         collectAdminForm();
+        state.publishedAt = Date.now();
         saveState();
         renderVisitorCard();
         renderDynamicQR();
-        showToast("جاري نشر التعديلات للسحابة للزوار...");
-        const ok = await pushStateToCloud();
-        if (ok) {
-          showToast("تم النشر السحابي بنجاح! التعديل يظهر للزوار الآن ✓");
-        } else {
-          showToast("تم الحفظ محلياً — تعذر الاتصال بالسحابة حالياً");
+        saveButton.disabled = true;
+        saveButton.textContent = "⏳ جارٍ النشر على GitHub...";
+        status.textContent = "جارٍ إرسال التعديلات إلى مستودع GitHub وقراءة آخر نسخة من index.html...";
+
+        try {
+          const result = await publishStateToGitHub(token);
+          const commitLine = result.commitUrl ? ` <a href="${escapeHtml(result.commitUrl)}" target="_blank" rel="noopener noreferrer">عرض عملية النشر</a>.` : "";
+          status.innerHTML = `✅ قبل GitHub التحديث على الفرع <b dir="ltr">${escapeHtml(result.branch)}</b>. قد يستغرق ظهور التغييرات على صفحة الزوار وقتاً قصيراً حتى ينتهي نشر GitHub Pages.${commitLine}`;
+          showToast("تم إرسال التعديلات إلى GitHub بنجاح ✓");
+        } catch (error) {
+          saveState();
+          status.textContent = `❌ لم يتم النشر: ${error.message} احتفظنا بالتعديلات كمسودة على هذا المتصفح؛ صحح السبب ثم أعد المحاولة.`;
+          showToast("فشل النشر — راجع رسالة الخطأ أسفل إعدادات GitHub");
+        } finally {
+          saveButton.disabled = false;
+          saveButton.textContent = "✅ حفظ ونشر التعديلات للزوار فوراً";
         }
       });
 
@@ -1849,12 +1959,10 @@
         saveState();
         try {
           const res = await fetch(window.location.href.split("?")[0], { cache: "no-store" });
-          let rawHtml = await res.text();
-          rawHtml = rawHtml.replace(
-            /\/\*__DEFAULT_STATE_START__\*\/[\s\S]*?\/\*__DEFAULT_STATE_END__\*\//,
-            `/*__DEFAULT_STATE_START__*/\n    const DEFAULT_STATE = ${JSON.stringify(state)};\n    /*__DEFAULT_STATE_END__*/`
-          );
-          const blob = new Blob([rawHtml], { type: "text/html;charset=utf-8" });
+          const rawHtml = await res.text();
+          const exportState = { ...state, publishedAt: Date.now() };
+          const updatedHtml = updateDefaultStateInHtml(rawHtml, exportState);
+          const blob = new Blob([updatedHtml], { type: "text/html;charset=utf-8" });
           const url = URL.createObjectURL(blob);
           const a = document.createElement("a");
           a.href = url;
@@ -1863,30 +1971,9 @@
           setTimeout(() => URL.revokeObjectURL(url), 1000);
           showToast("تم تصدير index.html النظيف بنجاح ✓");
         } catch (err) {
-          showToast("تم حفظ بياناتك في السحابة تلقائياً عبر زر الحفظ الأخضر");
+          showToast(`تعذر تصدير الملف: ${err.message || "خطأ غير معروف"}`);
         }
       });
-    }
-
-    async function syncRemoteConfigIfSet() {
-      const endpoint = (state.remoteJsonUrl || DEFAULT_STATE.remoteJsonUrl || "").trim();
-      if (!endpoint) return;
-      try {
-        const sep = endpoint.includes("?") ? "&" : "?";
-        const res = await fetch(`${endpoint}${sep}nocache=${Date.now()}`, { cache: "no-store" });
-        if (res.ok) {
-          const remoteData = await res.json();
-          // Ignore default npoint template object unless it contains valid card state
-          if (remoteData && typeof remoteData === "object" && typeof remoteData.name === "string" && Array.isArray(remoteData.links)) {
-            state = { ...state, ...remoteData };
-            renderVisitorCard();
-            if (IS_ADMIN_SESSION) {
-              populateAdminForm();
-              renderDynamicQR();
-            }
-          }
-        }
-      } catch (e) {}
     }
 
     renderVisitorCard();
@@ -1894,7 +1981,6 @@
     if (IS_ADMIN_SESSION && document.fonts) {
       document.fonts.ready.then(() => renderDynamicQR());
     }
-    syncRemoteConfigIfSet();
   </script>
 </body>
 </html>
