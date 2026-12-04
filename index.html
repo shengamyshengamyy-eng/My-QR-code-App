@@ -13,6 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Standard ISO-Compliant QR Matrix Library -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
   <style>
     :root {
       --bg-cream: #f7f5ef;
@@ -91,7 +93,6 @@
       animation: popSpring 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* 1. Avatar Circle */
     .avatar-shell {
       position: relative;
       width: 132px;
@@ -151,7 +152,6 @@
     body.admin-mode .avatar-upload-badge { display: flex; }
     .avatar-upload-badge:hover { transform: scale(1.12); }
 
-    /* 2. Name & Title */
     .profile-info {
       text-align: center;
       margin-top: 16px;
@@ -178,7 +178,6 @@
       gap: 6px;
     }
 
-    /* 3. Primary Action Row */
     .primary-actions {
       width: 100%;
       display: flex;
@@ -208,25 +207,12 @@
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, box-shadow 0.22s ease;
     }
 
-    .btn-save-contact::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 60%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
-      transform: skewX(-20deg);
-      transition: left 0.6s ease;
-    }
-
     .btn-save-contact:hover {
       background: var(--btn-dark-hover);
       transform: translateY(-2px);
       box-shadow: 0 16px 30px rgba(35, 35, 33, 0.28);
     }
 
-    .btn-save-contact:hover::after { left: 140%; }
     .btn-save-contact:active { transform: scale(0.97); }
 
     .btn-direct-call {
@@ -253,9 +239,6 @@
       box-shadow: var(--shadow-hover);
     }
 
-    .btn-direct-call:active { transform: scale(0.94); }
-
-    /* 4. Social Link Pills */
     .social-stack {
       width: 100%;
       display: flex;
@@ -286,25 +269,12 @@
         background-color 0.25s ease;
     }
 
-    .social-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.75) 50%, transparent 70%);
-      transform: translateX(100%);
-      transition: transform 0.65s ease;
-      pointer-events: none;
-    }
-
     .social-card:hover {
       transform: translateY(-3px) scale(1.012);
       box-shadow: var(--shadow-hover);
       border-color: var(--accent-gold);
       background: #ffffff;
     }
-
-    .social-card:hover::before { transform: translateX(-100%); }
-    .social-card:active { transform: scale(0.98); }
 
     .social-right {
       display: flex;
@@ -355,9 +325,7 @@
       color: var(--text-main);
     }
 
-    /* =========================================================================
-       ADMIN & ADOBE-STYLE QR STUDIO PANEL (ONLY VISIBLE VIA ?admin=1)
-       ========================================================================= */
+    /* ADMIN & QR STUDIO */
     .admin-drawer {
       display: none;
       width: 100%;
@@ -481,7 +449,6 @@
       padding: 8px;
     }
 
-    /* Adobe-Inspired Clean QR Customizer Studio */
     .qr-studio-box {
       background: #f5f5f4;
       border: 1.5px solid #e6e4dd;
@@ -508,7 +475,6 @@
       border-radius: 16px;
     }
 
-    /* Pill Tabs (Style / Color / Link) like Reference Image */
     .qr-tabs {
       display: flex;
       align-items: center;
@@ -558,7 +524,6 @@
       text-align: right;
     }
 
-    /* Visual Shape Picker Tiles (Matching Reference Screenshot) */
     .shape-tiles {
       display: flex;
       gap: 10px;
@@ -591,7 +556,6 @@
       box-shadow: 0 6px 14px rgba(31, 36, 45, 0.22);
     }
 
-    /* Preset Color Swatches */
     .theme-swatches {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -657,7 +621,7 @@
 <body>
   <input type="file" id="avatarFileInput" accept="image/*" style="display:none;" />
 
-  <!-- VISITOR PUBLIC CARD VIEW (100% READ-ONLY FOR VISITORS) -->
+  <!-- VISITOR PUBLIC CARD VIEW -->
   <div class="wrapper">
     <div class="avatar-shell" id="avatarShell">
       <div class="avatar-circle" id="avatarCircle">A</div>
@@ -694,7 +658,7 @@
     <div class="social-stack" id="socialStack"></div>
   </div>
 
-  <!-- ADMIN & VISUAL QR STUDIO (OPENED ONLY VIA ?admin=1) -->
+  <!-- ADMIN & VISUAL QR STUDIO -->
   <section class="admin-drawer" id="adminDrawer">
     <div class="admin-header">
       <div>
@@ -709,7 +673,6 @@
     </div>
 
     <div class="admin-grid">
-      <!-- Left Column: Profile & Links -->
       <div>
         <div class="field-group">
           <label>الاسم أسفل الصورة</label>
@@ -752,20 +715,17 @@
         </div>
       </div>
 
-      <!-- Right Column: Adobe-Style Visual QR Customizer -->
       <div class="qr-studio-box">
         <div class="qr-poster-preview">
           <canvas id="qrPosterCanvas" width="800" height="1000"></canvas>
         </div>
 
-        <!-- Clean Pill Navigation Tabs -->
         <div class="qr-tabs" role="tablist">
           <button type="button" class="qr-tab-btn active" data-tab="tabStyle">الأشكال (Style)</button>
           <button type="button" class="qr-tab-btn" data-tab="tabColor">الألوان (Color)</button>
           <button type="button" class="qr-tab-btn" data-tab="tabLink">الرابط والنص</button>
         </div>
 
-        <!-- TAB 1: SHAPES (Dots, Marker Border, Marker Center) -->
         <div class="qr-tab-pane active" id="tabStyle">
           <div>
             <div class="style-section-label">شكل النقاط (Dots)</div>
@@ -830,7 +790,6 @@
           </div>
         </div>
 
-        <!-- TAB 2: PRESET COLOR THEMES -->
         <div class="qr-tab-pane" id="tabColor">
           <div class="style-section-label">ثيمات ألوان جاهزة لهويتك:</div>
           <div class="theme-swatches" id="themeSwatches">
@@ -861,7 +820,6 @@
           </div>
         </div>
 
-        <!-- TAB 3: LINK & BANNER TEXT -->
         <div class="qr-tab-pane" id="tabLink">
           <div class="field-group" style="margin:0; text-align:right;">
             <label>العبارة أسفل رمز QR:</label>
@@ -869,7 +827,7 @@
           </div>
           <div class="field-group" style="margin:0; text-align:right;">
             <label>رابط الزوار العام (بدون ?admin=1):</label>
-            <input type="url" id="editPublicUrl" dir="ltr" placeholder="https://username.github.io/ahmed-card/" />
+            <input type="url" id="editPublicUrl" dir="ltr" value="https://shengamyshengamyy-eng.github.io/My-QR-code-App/" />
           </div>
         </div>
 
@@ -883,212 +841,6 @@
   <div class="toast" id="toast">تم بنجاح!</div>
 
   <script>
-    /* =========================================================================
-       1. HIGH-RESILIENCE BUILT-IN QR GENERATOR (ERROR CORRECTION LEVEL H)
-       ========================================================================= */
-    const BuiltInQR = (() => {
-      const EXP = new Uint8Array(512);
-      const LOG = new Uint8Array(256);
-      let x = 1;
-      for (let i = 0; i < 255; i++) {
-        EXP[i] = x;
-        LOG[x] = i;
-        x <<= 1;
-        if (x & 0x100) x ^= 0x11d;
-      }
-      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
-
-      const gfMul = (a, b) => (a === 0 || b === 0 ? 0 : EXP[LOG[a] + LOG[b]]);
-
-      function rsGeneratorPoly(ecCount) {
-        let poly = [1];
-        for (let i = 0; i < ecCount; i++) {
-          const next = new Array(poly.length + 1).fill(0);
-          for (let j = 0; j < poly.length; j++) {
-            next[j] ^= poly[j];
-            next[j + 1] ^= gfMul(poly[j], EXP[i]);
-          }
-          poly = next;
-        }
-        return poly;
-      }
-
-      function rsComputeEC(data, ecCount) {
-        const gen = rsGeneratorPoly(ecCount);
-        const res = new Uint8Array(data.length + ecCount);
-        res.set(data);
-        for (let i = 0; i < data.length; i++) {
-          const coef = res[i];
-          if (coef !== 0) {
-            for (let j = 0; j < gen.length; j++) res[i + j] ^= gfMul(gen[j], coef);
-          }
-        }
-        return res.slice(data.length);
-      }
-
-      const VERSIONS_H = [
-        null,
-        [1, 26, 17, 1, 9, 0, 0],
-        [2, 44, 28, 1, 16, 0, 0],
-        [3, 70, 22, 2, 13, 0, 0],
-        [4, 100, 16, 4, 9, 0, 0],
-        [5, 134, 22, 2, 11, 2, 12],
-        [6, 172, 28, 4, 15, 0, 0],
-        [7, 196, 26, 4, 13, 1, 14],
-        [8, 242, 26, 4, 14, 2, 15],
-        [9, 292, 24, 4, 12, 4, 13],
-        [10, 346, 28, 6, 15, 2, 16]
-      ];
-
-      const ALIGN_POS = [
-        null, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
-        [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]
-      ];
-
-      const FORMAT_BITS_H = [0x355f, 0x3068, 0x3f31, 0x3a06, 0x24b4, 0x2183, 0x2eda, 0x2bed];
-      const VERSION_BITS = { 7: 0x07c94, 8: 0x085bc, 9: 0x09a99, 10: 0x0a4d3 };
-
-      function generate(text) {
-        const bytes = new TextEncoder().encode((text || "https://example.com").slice(0, 115));
-        let version = 4;
-        for (let v = 4; v < VERSIONS_H.length; v++) {
-          const info = VERSIONS_H[v];
-          const cap = info[3] * info[4] + info[5] * info[6];
-          if (bytes.length + (v <= 9 ? 2 : 3) <= cap) {
-            version = v;
-            break;
-          }
-        }
-
-        const info = VERSIONS_H[version];
-        const totalData = info[3] * info[4] + info[5] * info[6];
-        const bits = [];
-        const pushBits = (val, len) => {
-          for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
-        };
-
-        pushBits(0b0100, 4);
-        pushBits(bytes.length, version <= 9 ? 8 : 16);
-        bytes.forEach(b => pushBits(b, 8));
-        pushBits(0, Math.min(4, totalData * 8 - bits.length));
-        while (bits.length % 8 !== 0) bits.push(0);
-
-        const dataCW = new Uint8Array(totalData);
-        for (let i = 0; i < bits.length / 8; i++) {
-          let b = 0;
-          for (let j = 0; j < 8; j++) b = (b << 1) | bits[i * 8 + j];
-          dataCW[i] = b;
-        }
-        for (let i = bits.length / 8, p = 0; i < totalData; i++, p ^= 1) {
-          dataCW[i] = p ? 0x11 : 0xec;
-        }
-
-        const ecLen = info[2];
-        const blocks = [], ecBlocks = [];
-        let off = 0;
-        for (let g = 0; g < 2; g++) {
-          for (let b = 0; b < info[3 + g * 2]; b++) {
-            const sl = dataCW.slice(off, off + info[4 + g * 2]);
-            off += info[4 + g * 2];
-            blocks.push(sl);
-            ecBlocks.push(rsComputeEC(sl, ecLen));
-          }
-        }
-
-        const stream = [];
-        const maxLen = Math.max(...blocks.map(b => b.length));
-        for (let i = 0; i < maxLen; i++) blocks.forEach(b => { if (i < b.length) stream.push(b[i]); });
-        for (let i = 0; i < ecLen; i++) ecBlocks.forEach(e => stream.push(e[i]));
-
-        const size = version * 4 + 17;
-        const mod = Array.from({ length: size }, () => new Int8Array(size));
-        const fn = Array.from({ length: size }, () => new Uint8Array(size));
-        const setFn = (r, c, v) => {
-          if (r >= 0 && r < size && c >= 0 && c < size) {
-            mod[r][c] = v ? 1 : 0;
-            fn[r][c] = 1;
-          }
-        };
-
-        const finder = (row, col) => {
-          for (let r = -1; r <= 7; r++) {
-            for (let c = -1; c <= 7; c++) {
-              const on = (r >= 0 && r <= 6 && (c === 0 || c === 6)) ||
-                         (c >= 0 && c <= 6 && (r === 0 || r === 6)) ||
-                         (r >= 2 && r <= 4 && c >= 2 && c <= 4);
-              setFn(row + r, col + c, on);
-            }
-          }
-        };
-        finder(0, 0); finder(0, size - 7); finder(size - 7, 0);
-
-        ALIGN_POS[version].forEach(r => {
-          ALIGN_POS[version].forEach(c => {
-            if (fn[r][c]) return;
-            for (let dr = -2; dr <= 2; dr++) {
-              for (let dc = -2; dc <= 2; dc++) {
-                setFn(r + dr, c + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
-              }
-            }
-          });
-        });
-
-        for (let i = 8; i < size - 8; i++) {
-          setFn(6, i, i % 2 === 0);
-          setFn(i, 6, i % 2 === 0);
-        }
-        setFn(size - 8, 8, 1);
-
-        for (let i = 0; i < 9; i++) if (i !== 6) { setFn(8, i, 0); setFn(i, 8, 0); }
-        for (let i = 0; i < 8; i++) { setFn(8, size - 1 - i, 0); setFn(size - 1 - i, 8, 0); }
-
-        if (version >= 7 && VERSION_BITS[version]) {
-          const vb = VERSION_BITS[version];
-          for (let i = 0; i < 18; i++) {
-            const bit = (vb >>> i) & 1;
-            setFn(Math.floor(i / 3), size - 11 + (i % 3), bit);
-            setFn(size - 11 + (i % 3), Math.floor(i / 3), bit);
-          }
-        }
-
-        let bIdx = 0, up = true;
-        for (let right = size - 1; right >= 1; right -= 2) {
-          if (right === 6) right = 5;
-          for (let v = 0; v < size; v++) {
-            const r = up ? size - 1 - v : v;
-            for (let j = 0; j < 2; j++) {
-              const c = right - j;
-              if (!fn[r][c]) {
-                mod[r][c] = bIdx < stream.length * 8 ? (stream[bIdx >>> 3] >>> (7 - (bIdx & 7))) & 1 : 0;
-                bIdx++;
-              }
-            }
-          }
-          up = !up;
-        }
-
-        const grid = mod.map(r => Int8Array.from(r));
-        for (let r = 0; r < size; r++) {
-          for (let c = 0; c < size; c++) {
-            if (!fn[r][c] && (r + c) % 2 === 0) grid[r][c] ^= 1;
-          }
-        }
-
-        const fmt = FORMAT_BITS_H[0];
-        for (let i = 0; i <= 5; i++) grid[8][i] = (fmt >>> i) & 1;
-        grid[8][7] = (fmt >>> 6) & 1;
-        grid[8][8] = (fmt >>> 7) & 1;
-        grid[7][8] = (fmt >>> 8) & 1;
-        for (let i = 9; i < 15; i++) grid[14 - i][8] = (fmt >>> i) & 1;
-        for (let i = 0; i < 8; i++) grid[size - 1 - i][8] = (fmt >>> i) & 1;
-        for (let i = 8; i < 15; i++) grid[8][size - 15 + i] = (fmt >>> i) & 1;
-
-        return grid;
-      }
-
-      return { generate };
-    })();
-
     const PLATFORM_ICONS = {
       whatsapp: {
         label: "واتساب",
@@ -1120,7 +872,7 @@
       }
     };
 
-    const STORAGE_KEY = "ahmed_bauomy_dynamic_card_v4";
+    const STORAGE_KEY = "ahmed_bauomy_dynamic_card_v5";
     const IS_ADMIN_SESSION = new URLSearchParams(window.location.search).get("admin") === "1";
 
     const DEFAULT_STATE = {
@@ -1128,14 +880,14 @@
       role: "مهندس ديكور • Interior Designer",
       phone: "+201093500097",
       avatar: "",
-      publicUrl: "",
+      publicUrl: "https://shengamyshengamyy-eng.github.io/My-QR-code-App/",
       remoteJsonUrl: "",
       qrBannerText: "خش برجلك اليمين",
-      qrDarkColor: "#141413",
-      qrLightColor: "#ffffff",
-      qrDotsStyle: "square",        // square | rounded | dots
-      qrMarkerBorder: "rounded",    // square | rounded
-      qrMarkerCenter: "dot",        // square | dot
+      qrDarkColor: "#7c5d32",
+      qrLightColor: "#fcfaf5",
+      qrDotsStyle: "square",
+      qrMarkerBorder: "rounded",
+      qrMarkerCenter: "dot",
       links: [
         { platform: "whatsapp", title: "تواصل عبر واتساب", url: "https://wa.me/201093500097" },
         { platform: "instagram", title: "إنستغرام • Instagram", url: "https://instagram.com" },
@@ -1273,13 +1025,32 @@
     });
 
     /* =========================================================================
-       2. ADOBE-STYLE CUSTOM SHAPES QR RENDERER
+       ISO-STANDARD QR MATRIX GENERATOR (ERROR CORRECTION LEVEL H)
        ========================================================================= */
     function getFixedTargetUrl() {
       if (state.publicUrl && state.publicUrl.trim()) {
         return normalizeUrl(state.publicUrl).split("?")[0].split("#")[0];
       }
       return window.location.href.split("?")[0].split("#")[0];
+    }
+
+    function buildStandardQrMatrix(text) {
+      if (typeof window.qrcode === "function") {
+        const qr = window.qrcode(0, "H");
+        qr.addData(text);
+        qr.make();
+        const count = qr.getModuleCount();
+        const matrix = [];
+        for (let r = 0; r < count; r++) {
+          const row = [];
+          for (let c = 0; c < count; c++) {
+            row.push(qr.isDark(r, c) ? 1 : 0);
+          }
+          matrix.push(row);
+        }
+        return matrix;
+      }
+      return null;
     }
 
     function roundRectPath(ctx, x, y, w, h, r) {
@@ -1303,17 +1074,14 @@
       const innerCutout = cell * 5;
       const innerCutoutRadius = borderStyle === "rounded" ? cell * 1.4 : cell * 0.15;
 
-      // Outer 7x7 Ring
       ctx.fillStyle = dark;
       roundRectPath(ctx, startX, startY, eyeSize, eyeSize, outerRadius);
       ctx.fill();
 
-      // White 5x5 Gap
       ctx.fillStyle = light;
       roundRectPath(ctx, startX + cell, startY + cell, innerCutout, innerCutout, innerCutoutRadius);
       ctx.fill();
 
-      // Inner 3x3 Core
       ctx.fillStyle = dark;
       const coreStart = startX + cell * 2;
       const coreTop = startY + cell * 2;
@@ -1331,18 +1099,16 @@
     function drawQrPosterCore(ctx, avatarImg) {
       const W = 800;
       const H = 1000;
-      const dark = state.qrDarkColor || "#141413";
-      const light = state.qrLightColor || "#ffffff";
+      const dark = state.qrDarkColor || "#7c5d32";
+      const light = state.qrLightColor || "#fcfaf5";
       const dotsStyle = state.qrDotsStyle || "square";
       const markerBorder = state.qrMarkerBorder || "rounded";
       const markerCenter = state.qrMarkerCenter || "dot";
       const bannerText = (state.qrBannerText || "خش برجلك اليمين").trim();
 
-      // 1. Background
       ctx.fillStyle = light;
       ctx.fillRect(0, 0, W, H);
 
-      // 2. Bold Outer Rounded Frame
       const frameX = 44;
       const frameY = 44;
       const frameW = W - 88;
@@ -1354,19 +1120,20 @@
       ctx.stroke();
       ctx.restore();
 
-      // 3. Matrix Setup
-      const matrix = BuiltInQR.generate(getFixedTargetUrl());
+      const matrix = buildStandardQrMatrix(getFixedTargetUrl());
+      if (!matrix) return;
+
       const count = matrix.length;
-      const qrAreaSize = 576;
+      const qrAreaSize = 560;
       const qrStartX = (W - qrAreaSize) / 2;
-      const qrStartY = 98;
+      const qrStartY = 105;
       const cell = qrAreaSize / count;
 
       const centerX = W / 2;
       const centerY = qrStartY + qrAreaSize / 2;
-      const badgeRadius = 86;
+      // Safe center cutout radius (under 18% of QR area so Level H reads 100% reliably)
+      const badgeRadius = 64;
 
-      // 4. Draw Data Modules with Selected Style
       ctx.fillStyle = dark;
       for (let r = 0; r < count; r++) {
         for (let c = 0; c < count; c++) {
@@ -1374,7 +1141,7 @@
 
           const mx = qrStartX + (c + 0.5) * cell;
           const my = qrStartY + (r + 0.5) * cell;
-          if (Math.hypot(mx - centerX, my - centerY) < badgeRadius + 8) continue;
+          if (Math.hypot(mx - centerX, my - centerY) < badgeRadius + 6) continue;
 
           const x = qrStartX + c * cell;
           const y = qrStartY + r * cell;
@@ -1393,37 +1160,34 @@
         }
       }
 
-      // 5. Draw 3 Custom Finder Markers
       drawStyledFinderEye(ctx, qrStartX, qrStartY, cell, dark, light, markerBorder, markerCenter);
       drawStyledFinderEye(ctx, qrStartX + (count - 7) * cell, qrStartY, cell, dark, light, markerBorder, markerCenter);
       drawStyledFinderEye(ctx, qrStartX, qrStartY + (count - 7) * cell, cell, dark, light, markerBorder, markerCenter);
 
-      // 6. Draw Center Profile Avatar
       ctx.save();
       ctx.beginPath();
       ctx.arc(centerX, centerY, badgeRadius, 0, Math.PI * 2);
       ctx.fillStyle = light;
       ctx.fill();
-      ctx.lineWidth = 7;
+      ctx.lineWidth = 6;
       ctx.strokeStyle = dark;
       ctx.stroke();
       ctx.clip();
 
       if (avatarImg) {
-        const innerR = badgeRadius - 6;
+        const innerR = badgeRadius - 5;
         ctx.drawImage(avatarImg, centerX - innerR, centerY - innerR, innerR * 2, innerR * 2);
       } else {
         ctx.fillStyle = "#f7f5ef";
         ctx.fillRect(centerX - badgeRadius, centerY - badgeRadius, badgeRadius * 2, badgeRadius * 2);
         ctx.fillStyle = dark;
-        ctx.font = "900 74px 'Plus Jakarta Sans', 'Cairo', sans-serif";
+        ctx.font = "900 56px 'Plus Jakarta Sans', 'Cairo', sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText((state.name || "A").trim().charAt(0).toUpperCase(), centerX, centerY + 4);
+        ctx.fillText((state.name || "A").trim().charAt(0).toUpperCase(), centerX, centerY + 3);
       }
       ctx.restore();
 
-      // 7. Divider & Cinematic Arabic Text ("خش برجلك اليمين")
       ctx.save();
       ctx.strokeStyle = dark;
       ctx.globalAlpha = 0.16;
@@ -1463,9 +1227,6 @@
       }
     }
 
-    /* =========================================================================
-       3. ADMIN CONTROLS & VISUAL PICKERS
-       ========================================================================= */
     function syncVisualPickersUI() {
       document.querySelectorAll("#dotsPicker .shape-tile").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.val === state.qrDotsStyle);
@@ -1537,7 +1298,6 @@
       populateAdminForm();
       renderDynamicQR();
 
-      // Pill Tabs Switching
       document.querySelectorAll(".qr-tab-btn").forEach(tab => {
         tab.addEventListener("click", () => {
           document.querySelectorAll(".qr-tab-btn").forEach(t => t.classList.remove("active"));
@@ -1547,7 +1307,6 @@
         });
       });
 
-      // Shape Pickers
       document.querySelectorAll("#dotsPicker .shape-tile").forEach(btn => {
         btn.addEventListener("click", () => {
           state.qrDotsStyle = btn.dataset.val;
@@ -1575,7 +1334,6 @@
         });
       });
 
-      // Theme Color Swatches
       document.querySelectorAll("#themeSwatches .theme-swatch-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           state.qrDarkColor = btn.dataset.dark;
