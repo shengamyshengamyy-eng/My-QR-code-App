@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f5ef" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Ahmed Bauomy" />
+  <title>Ahmed Bauomy Husein | مهندس ديكور</title>
+  <link id="dynamicFavicon" rel="icon" type="image/png" href="" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #f7f5ef;
+      --bg-cream-deep: #efeade;
+      --card-surface: #fbfaf6;
+      --card-border: #e5dec9;
+      --ring-bronze: #d6cbb5;
+      --btn-dark: #232321;
+      --btn-dark-hover: #111110;
+      --accent-gold: #9a7b4f;
+      --accent-teal: #1f4e4e;
+      --text-main: #1e1e1c;
+      --text-muted: #6e6a5f;
+      --shadow-soft: 0 10px 26px rgba(45, 38, 24, 0.06);
+      --shadow-hover: 0 16px 34px rgba(45, 38, 24, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 10%, #ffffff 0%, transparent 45%),
+        radial-gradient(circle at 85% 90%, var(--bg-cream-deep) 0%, transparent 50%),
+        var(--bg-cream);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 36px 18px 60px;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(154, 123, 79, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(154, 123, 79, 0.04) 1px, transparent 1px);
+      background-size: 38px 38px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 430px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    @keyframes popSpring {
+      0% { opacity: 0; transform: translateY(24px) scale(0.94); }
+      70% { opacity: 1; transform: translateY(-4px) scale(1.01); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 12px 28px rgba(45, 38, 24, 0.08), 0 0 0 0 rgba(154, 123, 79, 0.25); }
+      70% { box-shadow: 0 12px 28px rgba(45, 38, 24, 0.08), 0 0 0 12px rgba(154, 123, 79, 0); }
+      100% { box-shadow: 0 12px 28px rgba(45, 38, 24, 0.08), 0 0 0 0 rgba(154, 123, 79, 0); }
+    }
+
+    .anim-item {
+      opacity: 0;
+      animation: popSpring 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 1. Avatar Circle */
+    .avatar-shell {
+      position: relative;
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(145deg, #ffffff, var(--ring-bronze));
+      box-shadow: 0 14px 30px rgba(45, 38, 24, 0.1);
+      animation: popSpring 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards, pulseRing 3.5s infinite 1s;
+      cursor: default;
+      user-select: none;
+    }
+
+    body.admin-mode .avatar-shell { cursor: pointer; }
+
+    .avatar-circle {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #fdfcf9;
+      border: 1.5px solid rgba(214, 203, 181, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: var(--accent-teal);
+    }
+
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    .avatar-upload-badge {
+      position: absolute;
+      bottom: 4px;
+      left: 4px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--btn-dark);
+      color: #ffffff;
+      border: 2.5px solid var(--bg-cream);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s ease;
+    }
+
+    body.admin-mode .avatar-upload-badge { display: flex; }
+    .avatar-upload-badge:hover { transform: scale(1.12); }
+
+    /* 2. Name & Title */
+    .profile-info {
+      text-align: center;
+      margin-top: 16px;
+      margin-bottom: 22px;
+      animation-delay: 0.08s;
+    }
+
+    .profile-name {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+      font-size: 1.48rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.3px;
+      line-height: 1.3;
+    }
+
+    .profile-title {
+      margin-top: 4px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--accent-gold);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* 3. Primary Action Row */
+    .primary-actions {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+      animation-delay: 0.16s;
+    }
+
+    .btn-save-contact {
+      flex: 1;
+      height: 58px;
+      border-radius: 999px;
+      background: var(--btn-dark);
+      color: #ffffff;
+      border: none;
+      font-size: 1.12rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 12px 24px rgba(35, 35, 33, 0.2);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, box-shadow 0.22s ease;
+    }
+
+    .btn-save-contact::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.6s ease;
+    }
+
+    .btn-save-contact:hover {
+      background: var(--btn-dark-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px rgba(35, 35, 33, 0.28);
+    }
+
+    .btn-save-contact:hover::after { left: 140%; }
+    .btn-save-contact:active { transform: scale(0.97); }
+
+    .btn-direct-call {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--card-surface);
+      color: var(--btn-dark);
+      border: 1.5px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: var(--shadow-soft);
+      flex-shrink: 0;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-direct-call:hover {
+      background: var(--btn-dark);
+      color: #ffffff;
+      border-color: var(--btn-dark);
+      transform: translateY(-2px) rotate(-8deg);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .btn-direct-call:active { transform: scale(0.94); }
+
+    /* 4. Social Link Pills */
+    .social-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .social-card {
+      width: 100%;
+      min-height: 64px;
+      padding: 12px 20px;
+      border-radius: 18px;
+      background: var(--card-surface);
+      border: 1.5px solid var(--card-border);
+      box-shadow: var(--shadow-soft);
+      text-decoration: none;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+      transition:
+        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.25s ease,
+        border-color 0.25s ease,
+        background-color 0.25s ease;
+    }
+
+    .social-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.75) 50%, transparent 70%);
+      transform: translateX(100%);
+      transition: transform 0.65s ease;
+      pointer-events: none;
+    }
+
+    .social-card:hover {
+      transform: translateY(-3px) scale(1.012);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent-gold);
+      background: #ffffff;
+    }
+
+    .social-card:hover::before { transform: translateX(-100%); }
+    .social-card:active { transform: scale(0.98); }
+
+    .social-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .social-icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(35, 35, 33, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--btn-dark);
+      flex-shrink: 0;
+      transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+    }
+
+    .social-card:hover .social-icon-box {
+      background: var(--btn-dark);
+      color: #ffffff;
+      transform: scale(1.08);
+    }
+
+    .social-label {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .social-chevron {
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease, color 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .social-card:hover .social-chevron {
+      transform: translateX(-5px);
+      color: var(--text-main);
+    }
+
+    /* =========================================================================
+       ADMIN & ADOBE-STYLE QR STUDIO PANEL (ONLY VISIBLE VIA ?admin=1)
+       ========================================================================= */
+    .admin-drawer {
+      display: none;
+      width: 100%;
+      max-width: 880px;
+      margin-top: 32px;
+      background: #ffffff;
+      border: 1.5px solid var(--card-border);
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.08);
+      animation: popSpring 0.45s ease forwards;
+      z-index: 2;
+    }
+
+    body.admin-mode .admin-drawer { display: block; }
+
+    .admin-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--card-border);
+      margin-bottom: 20px;
+    }
+
+    .admin-badge {
+      background: rgba(31, 78, 78, 0.1);
+      color: var(--accent-teal);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .admin-grid { grid-template-columns: 1fr; }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    .field-group label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .field-group input, .field-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--card-border);
+      background: var(--bg-cream);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .field-group input:focus, .field-group select:focus {
+      border-color: var(--accent-gold);
+      background: #ffffff;
+    }
+
+    .link-edit-item {
+      display: grid;
+      grid-template-columns: 118px 1fr 1.2fr 36px;
+      gap: 6px;
+      align-items: center;
+      background: var(--bg-cream);
+      padding: 8px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      border: 1px solid var(--card-border);
+    }
+
+    @media (max-width: 560px) {
+      .link-edit-item { grid-template-columns: 1fr; }
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      border-radius: 11px;
+      border: 1.5px solid var(--card-border);
+      background: var(--bg-cream);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-sm:hover {
+      background: var(--btn-dark);
+      color: #ffffff;
+      border-color: var(--btn-dark);
+    }
+
+    .btn-sm-primary {
+      background: var(--btn-dark);
+      color: #ffffff;
+      border-color: var(--btn-dark);
+    }
+
+    .btn-sm-danger {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-color: #fecaca;
+      padding: 8px;
+    }
+
+    /* Adobe-Inspired Clean QR Customizer Studio */
+    .qr-studio-box {
+      background: #f5f5f4;
+      border: 1.5px solid #e6e4dd;
+      border-radius: 22px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .qr-poster-preview {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 10px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.09);
+      border: 1px solid #e2e8f0;
+    }
+
+    #qrPosterCanvas {
+      width: 230px;
+      height: 288px;
+      display: block;
+      border-radius: 16px;
+    }
+
+    /* Pill Tabs (Style / Color / Link) like Reference Image */
+    .qr-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #ebebea;
+      padding: 5px;
+      border-radius: 999px;
+      width: 100%;
+    }
+
+    .qr-tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: #4b5563;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .qr-tab-btn.active {
+      background: #ffffff;
+      color: #111111;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .qr-tab-pane {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .qr-tab-pane.active {
+      display: flex;
+    }
+
+    .style-section-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #4b5563;
+      margin-bottom: 6px;
+      text-align: right;
+    }
+
+    /* Visual Shape Picker Tiles (Matching Reference Screenshot) */
+    .shape-tiles {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-start;
+    }
+
+    .shape-tile {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      border: 2px solid #e2e8f0;
+      background: #ffffff;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .shape-tile:hover {
+      border-color: #94a3b8;
+      transform: translateY(-2px);
+    }
+
+    .shape-tile.active {
+      background: #1f242d;
+      color: #ffffff;
+      border-color: #1f242d;
+      box-shadow: 0 6px 14px rgba(31, 36, 45, 0.22);
+    }
+
+    /* Preset Color Swatches */
+    .theme-swatches {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .theme-swatch-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 2px solid #e2e8f0;
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #1e293b;
+      transition: all 0.18s ease;
+    }
+
+    .theme-swatch-btn:hover {
+      border-color: #94a3b8;
+    }
+
+    .theme-swatch-btn.active {
+      border-color: #111111;
+      background: #f8fafc;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .swatch-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(0, 0, 0, 0.15);
+      flex-shrink: 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--btn-dark);
+      color: #ffffff;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <input type="file" id="avatarFileInput" accept="image/*" style="display:none;" />
+
+  <!-- VISITOR PUBLIC CARD VIEW (100% READ-ONLY FOR VISITORS) -->
+  <div class="wrapper">
+    <div class="avatar-shell" id="avatarShell">
+      <div class="avatar-circle" id="avatarCircle">A</div>
+      <button type="button" class="avatar-upload-badge" id="avatarUploadBtn" title="تغيير الصورة من الجهاز">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="profile-info anim-item">
+      <h1 class="profile-name" id="cardName">Ahmed Bauomy Husein</h1>
+      <div class="profile-title" id="cardRole">مهندس ديكور • Interior Designer</div>
+    </div>
+
+    <div class="primary-actions anim-item">
+      <button type="button" class="btn-save-contact" id="saveContactBtn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+          <polyline points="17 21 17 13 7 13 7 21"></polyline>
+          <polyline points="7 3 7 8 15 8"></polyline>
+        </svg>
+        <span>حفظ الاتصال</span>
+      </button>
+
+      <a href="tel:+201093500097" class="btn-direct-call" id="directCallBtn" title="اتصال هاتفي مباشر">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+        </svg>
+      </a>
+    </div>
+
+    <div class="social-stack" id="socialStack"></div>
+  </div>
+
+  <!-- ADMIN & VISUAL QR STUDIO (OPENED ONLY VIA ?admin=1) -->
+  <section class="admin-drawer" id="adminDrawer">
+    <div class="admin-header">
+      <div>
+        <h2 style="font-size:1.1rem;">لوحة التحكم وتخصيص بطاقة الـ QR</h2>
+        <span style="font-size:0.8rem; color:var(--text-muted);">اختر شكل النقاط والزوايا واللون الجاهز بضغطة واحدة</span>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <span class="admin-badge">وضع المالك ✓</span>
+        <button type="button" class="btn-sm" id="copyAdminLinkBtn">🔗 نسخ رابط الإدارة</button>
+        <button type="button" class="btn-sm" id="previewVisitorBtn">👁️ معاينة كزائر</button>
+      </div>
+    </div>
+
+    <div class="admin-grid">
+      <!-- Left Column: Profile & Links -->
+      <div>
+        <div class="field-group">
+          <label>الاسم أسفل الصورة</label>
+          <input type="text" id="editName" />
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="field-group">
+            <label>المسمى الوظيفي</label>
+            <input type="text" id="editRole" />
+          </div>
+          <div class="field-group">
+            <label>رقم الهاتف للاتصال المباشر وحفظ الجهة</label>
+            <input type="tel" id="editPhone" dir="ltr" placeholder="+201093500097" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>صورة البروفايل / اللوجو (تظهر تلقائياً في وسط الـ QR وأيقونة التطبيق)</label>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn-sm" id="adminUploadBtn" style="flex:1;">🖼️ رفع صورة من الجهاز</button>
+            <button type="button" class="btn-sm btn-sm-danger" id="adminClearPhotoBtn">حذف الصورة</button>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin:14px 0 8px;">
+          <strong style="font-size:0.9rem;">الروابط المعروضة للزوار:</strong>
+          <button type="button" class="btn-sm" id="addLinkBtn">➕ إضافة رابط</button>
+        </div>
+
+        <div id="linksEditorList"></div>
+
+        <div class="field-group" style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--card-border);">
+          <label>رابط تحديث سحابي اختياري (JSON URL)</label>
+          <input type="url" id="editRemoteJson" dir="ltr" placeholder="اتركه فارغاً أو ضع رابط JSON لتحديث الروابط عن بُعد" />
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;">
+          <button type="button" class="btn-sm btn-sm-primary" id="saveAllBtn" style="flex:1;">✅ حفظ التعديلات</button>
+          <button type="button" class="btn-sm" id="exportHtmlBtn">💾 تصدير ملف index.html النهائي</button>
+        </div>
+      </div>
+
+      <!-- Right Column: Adobe-Style Visual QR Customizer -->
+      <div class="qr-studio-box">
+        <div class="qr-poster-preview">
+          <canvas id="qrPosterCanvas" width="800" height="1000"></canvas>
+        </div>
+
+        <!-- Clean Pill Navigation Tabs -->
+        <div class="qr-tabs" role="tablist">
+          <button type="button" class="qr-tab-btn active" data-tab="tabStyle">الأشكال (Style)</button>
+          <button type="button" class="qr-tab-btn" data-tab="tabColor">الألوان (Color)</button>
+          <button type="button" class="qr-tab-btn" data-tab="tabLink">الرابط والنص</button>
+        </div>
+
+        <!-- TAB 1: SHAPES (Dots, Marker Border, Marker Center) -->
+        <div class="qr-tab-pane active" id="tabStyle">
+          <div>
+            <div class="style-section-label">شكل النقاط (Dots)</div>
+            <div class="shape-tiles" id="dotsPicker">
+              <button type="button" class="shape-tile active" data-val="square" title="مربعات كلاسيكية">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="3" y="3" width="5" height="5" /><rect x="10" y="3" width="5" height="5" />
+                  <rect x="16" y="9" width="5" height="5" /><rect x="3" y="10" width="5" height="5" />
+                  <rect x="10" y="16" width="5" height="5" /><rect x="16" y="16" width="5" height="5" />
+                </svg>
+              </button>
+              <button type="button" class="shape-tile" data-val="rounded" title="أعمدة دائرية متصلة">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="3" y="3" width="12" height="5" rx="2.5" />
+                  <rect x="16" y="3" width="5" height="12" rx="2.5" />
+                  <rect x="3" y="10" width="5" height="11" rx="2.5" />
+                  <rect x="10" y="16" width="11" height="5" rx="2.5" />
+                </svg>
+              </button>
+              <button type="button" class="shape-tile" data-val="dots" title="نقاط دائرية ناعمة">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                  <circle cx="5.5" cy="5.5" r="2.6" /><circle cx="12.5" cy="5.5" r="2.6" />
+                  <circle cx="18.5" cy="11.5" r="2.6" /><circle cx="5.5" cy="12.5" r="2.6" />
+                  <circle cx="12.5" cy="18.5" r="2.6" /><circle cx="18.5" cy="18.5" r="2.6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div>
+              <div class="style-section-label">إطار الزوايا (Border)</div>
+              <div class="shape-tiles" id="markerBorderPicker">
+                <button type="button" class="shape-tile" data-val="square" title="مربع حاد">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+                    <rect x="4" y="4" width="16" height="16" rx="1" />
+                  </svg>
+                </button>
+                <button type="button" class="shape-tile active" data-val="rounded" title="إطار دائري ناعم">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+                    <rect x="4" y="4" width="16" height="16" rx="5.5" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="style-section-label">مركز الزوايا (Center)</div>
+              <div class="shape-tiles" id="markerCenterPicker">
+                <button type="button" class="shape-tile" data-val="square" title="مربع داخلي">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                    <rect x="7" y="7" width="10" height="10" rx="1" />
+                  </svg>
+                </button>
+                <button type="button" class="shape-tile active" data-val="dot" title="دائرة ناعمة">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                    <circle cx="12" cy="12" r="5.5" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: PRESET COLOR THEMES -->
+        <div class="qr-tab-pane" id="tabColor">
+          <div class="style-section-label">ثيمات ألوان جاهزة لهويتك:</div>
+          <div class="theme-swatches" id="themeSwatches">
+            <button type="button" class="theme-swatch-btn active" data-dark="#141413" data-light="#ffffff">
+              <span class="swatch-dot" style="background:#141413;"></span>
+              <span>فحمي كلاسيك</span>
+            </button>
+            <button type="button" class="theme-swatch-btn" data-dark="#7c5d32" data-light="#fcfaf5">
+              <span class="swatch-dot" style="background:#7c5d32;"></span>
+              <span>ذهبي ديكور</span>
+            </button>
+            <button type="button" class="theme-swatch-btn" data-dark="#163c3c" data-light="#f7faf9">
+              <span class="swatch-dot" style="background:#163c3c;"></span>
+              <span>أخضر زمردي</span>
+            </button>
+            <button type="button" class="theme-swatch-btn" data-dark="#1b2a4a" data-light="#ffffff">
+              <span class="swatch-dot" style="background:#1b2a4a;"></span>
+              <span>كحلي ملكي</span>
+            </button>
+            <button type="button" class="theme-swatch-btn" data-dark="#4a3525" data-light="#faf6f0">
+              <span class="swatch-dot" style="background:#4a3525;"></span>
+              <span>خشبي دافئ</span>
+            </button>
+            <button type="button" class="theme-swatch-btn" data-dark="#f5efe2" data-light="#1b1b1a">
+              <span class="swatch-dot" style="background:#1b1b1a;"></span>
+              <span>ليلي فاخر</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 3: LINK & BANNER TEXT -->
+        <div class="qr-tab-pane" id="tabLink">
+          <div class="field-group" style="margin:0; text-align:right;">
+            <label>العبارة أسفل رمز QR:</label>
+            <input type="text" id="editQrBannerText" value="خش برجلك اليمين" />
+          </div>
+          <div class="field-group" style="margin:0; text-align:right;">
+            <label>رابط الزوار العام (بدون ?admin=1):</label>
+            <input type="url" id="editPublicUrl" dir="ltr" placeholder="https://username.github.io/ahmed-card/" />
+          </div>
+        </div>
+
+        <button type="button" class="btn-sm btn-sm-primary" id="downloadPngBtn" style="width:100%; height:44px; font-size:0.9rem;">
+          ⬇️ تحميل بطاقة الـ QR عالية الدقة (PNG)
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast">تم بنجاح!</div>
+
+  <script>
+    /* =========================================================================
+       1. HIGH-RESILIENCE BUILT-IN QR GENERATOR (ERROR CORRECTION LEVEL H)
+       ========================================================================= */
+    const BuiltInQR = (() => {
+      const EXP = new Uint8Array(512);
+      const LOG = new Uint8Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        EXP[i] = x;
+        LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+      const gfMul = (a, b) => (a === 0 || b === 0 ? 0 : EXP[LOG[a] + LOG[b]]);
+
+      function rsGeneratorPoly(ecCount) {
+        let poly = [1];
+        for (let i = 0; i < ecCount; i++) {
+          const next = new Array(poly.length + 1).fill(0);
+          for (let j = 0; j < poly.length; j++) {
+            next[j] ^= poly[j];
+            next[j + 1] ^= gfMul(poly[j], EXP[i]);
+          }
+          poly = next;
+        }
+        return poly;
+      }
+
+      function rsComputeEC(data, ecCount) {
+        const gen = rsGeneratorPoly(ecCount);
+        const res = new Uint8Array(data.length + ecCount);
+        res.set(data);
+        for (let i = 0; i < data.length; i++) {
+          const coef = res[i];
+          if (coef !== 0) {
+            for (let j = 0; j < gen.length; j++) res[i + j] ^= gfMul(gen[j], coef);
+          }
+        }
+        return res.slice(data.length);
+      }
+
+      const VERSIONS_H = [
+        null,
+        [1, 26, 17, 1, 9, 0, 0],
+        [2, 44, 28, 1, 16, 0, 0],
+        [3, 70, 22, 2, 13, 0, 0],
+        [4, 100, 16, 4, 9, 0, 0],
+        [5, 134, 22, 2, 11, 2, 12],
+        [6, 172, 28, 4, 15, 0, 0],
+        [7, 196, 26, 4, 13, 1, 14],
+        [8, 242, 26, 4, 14, 2, 15],
+        [9, 292, 24, 4, 12, 4, 13],
+        [10, 346, 28, 6, 15, 2, 16]
+      ];
+
+      const ALIGN_POS = [
+        null, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
+        [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]
+      ];
+
+      const FORMAT_BITS_H = [0x355f, 0x3068, 0x3f31, 0x3a06, 0x24b4, 0x2183, 0x2eda, 0x2bed];
+      const VERSION_BITS = { 7: 0x07c94, 8: 0x085bc, 9: 0x09a99, 10: 0x0a4d3 };
+
+      function generate(text) {
+        const bytes = new TextEncoder().encode((text || "https://example.com").slice(0, 115));
+        let version = 4;
+        for (let v = 4; v < VERSIONS_H.length; v++) {
+          const info = VERSIONS_H[v];
+          const cap = info[3] * info[4] + info[5] * info[6];
+          if (bytes.length + (v <= 9 ? 2 : 3) <= cap) {
+            version = v;
+            break;
+          }
+        }
+
+        const info = VERSIONS_H[version];
+        const totalData = info[3] * info[4] + info[5] * info[6];
+        const bits = [];
+        const pushBits = (val, len) => {
+          for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
+        };
+
+        pushBits(0b0100, 4);
+        pushBits(bytes.length, version <= 9 ? 8 : 16);
+        bytes.forEach(b => pushBits(b, 8));
+        pushBits(0, Math.min(4, totalData * 8 - bits.length));
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const dataCW = new Uint8Array(totalData);
+        for (let i = 0; i < bits.length / 8; i++) {
+          let b = 0;
+          for (let j = 0; j < 8; j++) b = (b << 1) | bits[i * 8 + j];
+          dataCW[i] = b;
+        }
+        for (let i = bits.length / 8, p = 0; i < totalData; i++, p ^= 1) {
+          dataCW[i] = p ? 0x11 : 0xec;
+        }
+
+        const ecLen = info[2];
+        const blocks = [], ecBlocks = [];
+        let off = 0;
+        for (let g = 0; g < 2; g++) {
+          for (let b = 0; b < info[3 + g * 2]; b++) {
+            const sl = dataCW.slice(off, off + info[4 + g * 2]);
+            off += info[4 + g * 2];
+            blocks.push(sl);
+            ecBlocks.push(rsComputeEC(sl, ecLen));
+          }
+        }
+
+        const stream = [];
+        const maxLen = Math.max(...blocks.map(b => b.length));
+        for (let i = 0; i < maxLen; i++) blocks.forEach(b => { if (i < b.length) stream.push(b[i]); });
+        for (let i = 0; i < ecLen; i++) ecBlocks.forEach(e => stream.push(e[i]));
+
+        const size = version * 4 + 17;
+        const mod = Array.from({ length: size }, () => new Int8Array(size));
+        const fn = Array.from({ length: size }, () => new Uint8Array(size));
+        const setFn = (r, c, v) => {
+          if (r >= 0 && r < size && c >= 0 && c < size) {
+            mod[r][c] = v ? 1 : 0;
+            fn[r][c] = 1;
+          }
+        };
+
+        const finder = (row, col) => {
+          for (let r = -1; r <= 7; r++) {
+            for (let c = -1; c <= 7; c++) {
+              const on = (r >= 0 && r <= 6 && (c === 0 || c === 6)) ||
+                         (c >= 0 && c <= 6 && (r === 0 || r === 6)) ||
+                         (r >= 2 && r <= 4 && c >= 2 && c <= 4);
+              setFn(row + r, col + c, on);
+            }
+          }
+        };
+        finder(0, 0); finder(0, size - 7); finder(size - 7, 0);
+
+        ALIGN_POS[version].forEach(r => {
+          ALIGN_POS[version].forEach(c => {
+            if (fn[r][c]) return;
+            for (let dr = -2; dr <= 2; dr++) {
+              for (let dc = -2; dc <= 2; dc++) {
+                setFn(r + dr, c + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+              }
+            }
+          });
+        });
+
+        for (let i = 8; i < size - 8; i++) {
+          setFn(6, i, i % 2 === 0);
+          setFn(i, 6, i % 2 === 0);
+        }
+        setFn(size - 8, 8, 1);
+
+        for (let i = 0; i < 9; i++) if (i !== 6) { setFn(8, i, 0); setFn(i, 8, 0); }
+        for (let i = 0; i < 8; i++) { setFn(8, size - 1 - i, 0); setFn(size - 1 - i, 8, 0); }
+
+        if (version >= 7 && VERSION_BITS[version]) {
+          const vb = VERSION_BITS[version];
+          for (let i = 0; i < 18; i++) {
+            const bit = (vb >>> i) & 1;
+            setFn(Math.floor(i / 3), size - 11 + (i % 3), bit);
+            setFn(size - 11 + (i % 3), Math.floor(i / 3), bit);
+          }
+        }
+
+        let bIdx = 0, up = true;
+        for (let right = size - 1; right >= 1; right -= 2) {
+          if (right === 6) right = 5;
+          for (let v = 0; v < size; v++) {
+            const r = up ? size - 1 - v : v;
+            for (let j = 0; j < 2; j++) {
+              const c = right - j;
+              if (!fn[r][c]) {
+                mod[r][c] = bIdx < stream.length * 8 ? (stream[bIdx >>> 3] >>> (7 - (bIdx & 7))) & 1 : 0;
+                bIdx++;
+              }
+            }
+          }
+          up = !up;
+        }
+
+        const grid = mod.map(r => Int8Array.from(r));
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (!fn[r][c] && (r + c) % 2 === 0) grid[r][c] ^= 1;
+          }
+        }
+
+        const fmt = FORMAT_BITS_H[0];
+        for (let i = 0; i <= 5; i++) grid[8][i] = (fmt >>> i) & 1;
+        grid[8][7] = (fmt >>> 6) & 1;
+        grid[8][8] = (fmt >>> 7) & 1;
+        grid[7][8] = (fmt >>> 8) & 1;
+        for (let i = 9; i < 15; i++) grid[14 - i][8] = (fmt >>> i) & 1;
+        for (let i = 0; i < 8; i++) grid[size - 1 - i][8] = (fmt >>> i) & 1;
+        for (let i = 8; i < 15; i++) grid[8][size - 15 + i] = (fmt >>> i) & 1;
+
+        return grid;
+      }
+
+      return { generate };
+    })();
+
+    const PLATFORM_ICONS = {
+      whatsapp: {
+        label: "واتساب",
+        svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>`
+      },
+      instagram: {
+        label: "إنستغرام",
+        svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>`
+      },
+      facebook: {
+        label: "فيسبوك",
+        svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>`
+      },
+      youtube: {
+        label: "يوتيوب",
+        svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>`
+      },
+      tiktok: {
+        label: "تيك توك",
+        svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>`
+      },
+      linkedin: {
+        label: "لينكدإن",
+        svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>`
+      },
+      website: {
+        label: "معرض الأعمال / الموقع",
+        svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>`
+      }
+    };
+
+    const STORAGE_KEY = "ahmed_bauomy_dynamic_card_v4";
+    const IS_ADMIN_SESSION = new URLSearchParams(window.location.search).get("admin") === "1";
+
+    const DEFAULT_STATE = {
+      name: "Ahmed Bauomy Husein",
+      role: "مهندس ديكور • Interior Designer",
+      phone: "+201093500097",
+      avatar: "",
+      publicUrl: "",
+      remoteJsonUrl: "",
+      qrBannerText: "خش برجلك اليمين",
+      qrDarkColor: "#141413",
+      qrLightColor: "#ffffff",
+      qrDotsStyle: "square",        // square | rounded | dots
+      qrMarkerBorder: "rounded",    // square | rounded
+      qrMarkerCenter: "dot",        // square | dot
+      links: [
+        { platform: "whatsapp", title: "تواصل عبر واتساب", url: "https://wa.me/201093500097" },
+        { platform: "instagram", title: "إنستغرام • Instagram", url: "https://instagram.com" },
+        { platform: "facebook", title: "صفحة فيسبوك الرسمية", url: "https://www.facebook.com/share/1Fq4UexB3E/" },
+        { platform: "youtube", title: "قناة يوتيوب • YouTube", url: "https://youtube.com" }
+      ]
+    };
+
+    function loadState() {
+      if (!IS_ADMIN_SESSION) return structuredClone(DEFAULT_STATE);
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return { ...DEFAULT_STATE, ...JSON.parse(saved) };
+      } catch (e) {}
+      return structuredClone(DEFAULT_STATE);
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      if (!IS_ADMIN_SESSION) return;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2500);
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function normalizeUrl(raw) {
+      const u = (raw || "").trim();
+      if (!u) return "#";
+      return /^(https?:|mailto:|tel:)/i.test(u) ? u : "https://" + u;
+    }
+
+    function updateAppIconsFromAvatar() {
+      const fav = document.getElementById("dynamicFavicon");
+      const apple = document.getElementById("dynamicAppleIcon");
+      if (state.avatar) {
+        fav.href = state.avatar;
+        apple.href = state.avatar;
+        return;
+      }
+      const c = document.createElement("canvas");
+      c.width = 256;
+      c.height = 256;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, 256, 256);
+      ctx.strokeStyle = "#9a7b4f";
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.arc(128, 128, 108, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = "#1f4e4e";
+      ctx.font = "bold 110px 'Plus Jakarta Sans', sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText((state.name || "A").trim().charAt(0).toUpperCase(), 128, 134);
+      const dataUrl = c.toDataURL("image/png");
+      fav.href = dataUrl;
+      apple.href = dataUrl;
+    }
+
+    function renderVisitorCard() {
+      const avatarCircle = document.getElementById("avatarCircle");
+      if (state.avatar) {
+        avatarCircle.innerHTML = `<img src="${escapeHtml(state.avatar)}" alt="${escapeHtml(state.name)}" />`;
+      } else {
+        avatarCircle.textContent = (state.name || "A").trim().charAt(0).toUpperCase();
+      }
+      updateAppIconsFromAvatar();
+
+      document.getElementById("cardName").textContent = state.name || "Ahmed Bauomy Husein";
+      document.getElementById("cardRole").textContent = state.role || "مهندس ديكور";
+
+      const cleanPhone = (state.phone || "+201093500097").replace(/\s+/g, "");
+      document.getElementById("directCallBtn").href = `tel:${cleanPhone}`;
+
+      const stack = document.getElementById("socialStack");
+      stack.innerHTML = "";
+
+      (state.links || []).forEach((item, idx) => {
+        const meta = PLATFORM_ICONS[item.platform] || PLATFORM_ICONS.website;
+        const a = document.createElement("a");
+        a.className = "social-card anim-item";
+        a.style.animationDelay = `${0.22 + idx * 0.08}s`;
+        a.href = normalizeUrl(item.url);
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+
+        a.innerHTML = `
+          <div class="social-right">
+            <div class="social-icon-box">${meta.svg}</div>
+            <span class="social-label">${escapeHtml(item.title || meta.label)}</span>
+          </div>
+          <div class="social-chevron">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </div>
+        `;
+        stack.appendChild(a);
+      });
+    }
+
+    document.getElementById("saveContactBtn").addEventListener("click", () => {
+      const cleanPhone = (state.phone || "+201093500097").replace(/\s+/g, "");
+      const primaryUrl = state.links && state.links[0] ? normalizeUrl(state.links[0].url) : "";
+      const vcard = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        `FN:${state.name || "Ahmed Bauomy Husein"}`,
+        `N:Husein;Ahmed;Bauomy;;`,
+        `TITLE:${state.role || "مهندس ديكور"}`,
+        cleanPhone ? `TEL;TYPE=CELL,VOICE:${cleanPhone}` : "",
+        primaryUrl ? `URL:${primaryUrl}` : "",
+        "END:VCARD"
+      ].filter(Boolean).join("\r\n");
+
+      const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${(state.name || "Contact").replace(/\s+/g, "_")}.vcf`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("جاري فتح بطاقة جهة الاتصال لحفظها في هاتفك ✓");
+    });
+
+    /* =========================================================================
+       2. ADOBE-STYLE CUSTOM SHAPES QR RENDERER
+       ========================================================================= */
+    function getFixedTargetUrl() {
+      if (state.publicUrl && state.publicUrl.trim()) {
+        return normalizeUrl(state.publicUrl).split("?")[0].split("#")[0];
+      }
+      return window.location.href.split("?")[0].split("#")[0];
+    }
+
+    function roundRectPath(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+    }
+
+    function isFinderZone(r, c, count) {
+      return (r < 7 && c < 7) || (r < 7 && c >= count - 7) || (r >= count - 7 && c < 7);
+    }
+
+    function drawStyledFinderEye(ctx, startX, startY, cell, dark, light, borderStyle, centerStyle) {
+      const eyeSize = cell * 7;
+      const outerRadius = borderStyle === "rounded" ? cell * 2.1 : cell * 0.25;
+      const innerCutout = cell * 5;
+      const innerCutoutRadius = borderStyle === "rounded" ? cell * 1.4 : cell * 0.15;
+
+      // Outer 7x7 Ring
+      ctx.fillStyle = dark;
+      roundRectPath(ctx, startX, startY, eyeSize, eyeSize, outerRadius);
+      ctx.fill();
+
+      // White 5x5 Gap
+      ctx.fillStyle = light;
+      roundRectPath(ctx, startX + cell, startY + cell, innerCutout, innerCutout, innerCutoutRadius);
+      ctx.fill();
+
+      // Inner 3x3 Core
+      ctx.fillStyle = dark;
+      const coreStart = startX + cell * 2;
+      const coreTop = startY + cell * 2;
+      const coreSize = cell * 3;
+      if (centerStyle === "dot") {
+        ctx.beginPath();
+        ctx.arc(coreStart + coreSize / 2, coreTop + coreSize / 2, coreSize / 2, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        roundRectPath(ctx, coreStart, coreTop, coreSize, coreSize, cell * 0.25);
+        ctx.fill();
+      }
+    }
+
+    function drawQrPosterCore(ctx, avatarImg) {
+      const W = 800;
+      const H = 1000;
+      const dark = state.qrDarkColor || "#141413";
+      const light = state.qrLightColor || "#ffffff";
+      const dotsStyle = state.qrDotsStyle || "square";
+      const markerBorder = state.qrMarkerBorder || "rounded";
+      const markerCenter = state.qrMarkerCenter || "dot";
+      const bannerText = (state.qrBannerText || "خش برجلك اليمين").trim();
+
+      // 1. Background
+      ctx.fillStyle = light;
+      ctx.fillRect(0, 0, W, H);
+
+      // 2. Bold Outer Rounded Frame
+      const frameX = 44;
+      const frameY = 44;
+      const frameW = W - 88;
+      const frameH = H - 88;
+      ctx.save();
+      roundRectPath(ctx, frameX, frameY, frameW, frameH, 76);
+      ctx.strokeStyle = dark;
+      ctx.lineWidth = 18;
+      ctx.stroke();
+      ctx.restore();
+
+      // 3. Matrix Setup
+      const matrix = BuiltInQR.generate(getFixedTargetUrl());
+      const count = matrix.length;
+      const qrAreaSize = 576;
+      const qrStartX = (W - qrAreaSize) / 2;
+      const qrStartY = 98;
+      const cell = qrAreaSize / count;
+
+      const centerX = W / 2;
+      const centerY = qrStartY + qrAreaSize / 2;
+      const badgeRadius = 86;
+
+      // 4. Draw Data Modules with Selected Style
+      ctx.fillStyle = dark;
+      for (let r = 0; r < count; r++) {
+        for (let c = 0; c < count; c++) {
+          if (!matrix[r][c] || isFinderZone(r, c, count)) continue;
+
+          const mx = qrStartX + (c + 0.5) * cell;
+          const my = qrStartY + (r + 0.5) * cell;
+          if (Math.hypot(mx - centerX, my - centerY) < badgeRadius + 8) continue;
+
+          const x = qrStartX + c * cell;
+          const y = qrStartY + r * cell;
+
+          if (dotsStyle === "dots") {
+            ctx.beginPath();
+            ctx.arc(mx, my, cell * 0.42, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (dotsStyle === "rounded") {
+            const pad = cell * 0.08;
+            roundRectPath(ctx, x + pad, y + pad, cell - pad * 2, cell - pad * 2, cell * 0.42);
+            ctx.fill();
+          } else {
+            ctx.fillRect(Math.floor(x), Math.floor(y), Math.ceil(x + cell) - Math.floor(x), Math.ceil(y + cell) - Math.floor(y));
+          }
+        }
+      }
+
+      // 5. Draw 3 Custom Finder Markers
+      drawStyledFinderEye(ctx, qrStartX, qrStartY, cell, dark, light, markerBorder, markerCenter);
+      drawStyledFinderEye(ctx, qrStartX + (count - 7) * cell, qrStartY, cell, dark, light, markerBorder, markerCenter);
+      drawStyledFinderEye(ctx, qrStartX, qrStartY + (count - 7) * cell, cell, dark, light, markerBorder, markerCenter);
+
+      // 6. Draw Center Profile Avatar
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, badgeRadius, 0, Math.PI * 2);
+      ctx.fillStyle = light;
+      ctx.fill();
+      ctx.lineWidth = 7;
+      ctx.strokeStyle = dark;
+      ctx.stroke();
+      ctx.clip();
+
+      if (avatarImg) {
+        const innerR = badgeRadius - 6;
+        ctx.drawImage(avatarImg, centerX - innerR, centerY - innerR, innerR * 2, innerR * 2);
+      } else {
+        ctx.fillStyle = "#f7f5ef";
+        ctx.fillRect(centerX - badgeRadius, centerY - badgeRadius, badgeRadius * 2, badgeRadius * 2);
+        ctx.fillStyle = dark;
+        ctx.font = "900 74px 'Plus Jakarta Sans', 'Cairo', sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText((state.name || "A").trim().charAt(0).toUpperCase(), centerX, centerY + 4);
+      }
+      ctx.restore();
+
+      // 7. Divider & Cinematic Arabic Text ("خش برجلك اليمين")
+      ctx.save();
+      ctx.strokeStyle = dark;
+      ctx.globalAlpha = 0.16;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(140, 722);
+      ctx.lineTo(W - 140, 722);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.save();
+      ctx.fillStyle = dark;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      let fontSize = 72;
+      ctx.font = `900 ${fontSize}px 'Cairo', 'Plus Jakarta Sans', sans-serif`;
+      while (ctx.measureText(bannerText).width > frameW - 70 && fontSize > 36) {
+        fontSize -= 2;
+        ctx.font = `900 ${fontSize}px 'Cairo', 'Plus Jakarta Sans', sans-serif`;
+      }
+      ctx.fillText(bannerText, W / 2, 822);
+      ctx.restore();
+    }
+
+    function renderDynamicQR() {
+      const canvas = document.getElementById("qrPosterCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      if (state.avatar) {
+        const img = new Image();
+        img.onload = () => drawQrPosterCore(ctx, img);
+        img.onerror = () => drawQrPosterCore(ctx, null);
+        img.src = state.avatar;
+      } else {
+        drawQrPosterCore(ctx, null);
+      }
+    }
+
+    /* =========================================================================
+       3. ADMIN CONTROLS & VISUAL PICKERS
+       ========================================================================= */
+    function syncVisualPickersUI() {
+      document.querySelectorAll("#dotsPicker .shape-tile").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.val === state.qrDotsStyle);
+      });
+      document.querySelectorAll("#markerBorderPicker .shape-tile").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.val === state.qrMarkerBorder);
+      });
+      document.querySelectorAll("#markerCenterPicker .shape-tile").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.val === state.qrMarkerCenter);
+      });
+      document.querySelectorAll("#themeSwatches .theme-swatch-btn").forEach(btn => {
+        const match = btn.dataset.dark.toLowerCase() === (state.qrDarkColor || "").toLowerCase() &&
+                      btn.dataset.light.toLowerCase() === (state.qrLightColor || "").toLowerCase();
+        btn.classList.toggle("active", match);
+      });
+    }
+
+    function populateAdminForm() {
+      document.getElementById("editName").value = state.name || "";
+      document.getElementById("editRole").value = state.role || "";
+      document.getElementById("editPhone").value = state.phone || "";
+      document.getElementById("editPublicUrl").value = state.publicUrl || "";
+      document.getElementById("editRemoteJson").value = state.remoteJsonUrl || "";
+      document.getElementById("editQrBannerText").value = state.qrBannerText || "خش برجلك اليمين";
+      syncVisualPickersUI();
+
+      const list = document.getElementById("linksEditorList");
+      list.innerHTML = "";
+      state.links.forEach((lnk, idx) => {
+        const row = document.createElement("div");
+        row.className = "link-edit-item";
+        const opts = Object.entries(PLATFORM_ICONS)
+          .map(([k, v]) => `<option value="${k}" ${lnk.platform === k ? "selected" : ""}>${v.label}</option>`)
+          .join("");
+        row.innerHTML = `
+          <select class="ed-plat">${opts}</select>
+          <input type="text" class="ed-title" value="${escapeHtml(lnk.title)}" placeholder="اسم الزر" />
+          <input type="url" class="ed-url" value="${escapeHtml(lnk.url)}" placeholder="https://..." dir="ltr" />
+          <button type="button" class="btn-sm btn-sm-danger ed-del">🗑️</button>
+        `;
+        row.querySelector(".ed-del").addEventListener("click", () => {
+          state.links.splice(idx, 1);
+          populateAdminForm();
+        });
+        list.appendChild(row);
+      });
+    }
+
+    function collectAdminForm() {
+      state.name = document.getElementById("editName").value.trim() || "Ahmed Bauomy Husein";
+      state.role = document.getElementById("editRole").value.trim();
+      state.phone = document.getElementById("editPhone").value.trim();
+      state.publicUrl = document.getElementById("editPublicUrl").value.trim();
+      state.remoteJsonUrl = document.getElementById("editRemoteJson").value.trim();
+      state.qrBannerText = document.getElementById("editQrBannerText").value.trim() || "خش برجلك اليمين";
+
+      const updated = [];
+      document.querySelectorAll(".link-edit-item").forEach(row => {
+        const platform = row.querySelector(".ed-plat").value;
+        const title = row.querySelector(".ed-title").value.trim();
+        const url = row.querySelector(".ed-url").value.trim();
+        if (url) updated.push({ platform, title: title || PLATFORM_ICONS[platform].label, url });
+      });
+      state.links = updated;
+    }
+
+    if (IS_ADMIN_SESSION) {
+      document.body.classList.add("admin-mode");
+      populateAdminForm();
+      renderDynamicQR();
+
+      // Pill Tabs Switching
+      document.querySelectorAll(".qr-tab-btn").forEach(tab => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".qr-tab-btn").forEach(t => t.classList.remove("active"));
+          document.querySelectorAll(".qr-tab-pane").forEach(p => p.classList.remove("active"));
+          tab.classList.add("active");
+          document.getElementById(tab.dataset.tab).classList.add("active");
+        });
+      });
+
+      // Shape Pickers
+      document.querySelectorAll("#dotsPicker .shape-tile").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.qrDotsStyle = btn.dataset.val;
+          syncVisualPickersUI();
+          saveState();
+          renderDynamicQR();
+        });
+      });
+
+      document.querySelectorAll("#markerBorderPicker .shape-tile").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.qrMarkerBorder = btn.dataset.val;
+          syncVisualPickersUI();
+          saveState();
+          renderDynamicQR();
+        });
+      });
+
+      document.querySelectorAll("#markerCenterPicker .shape-tile").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.qrMarkerCenter = btn.dataset.val;
+          syncVisualPickersUI();
+          saveState();
+          renderDynamicQR();
+        });
+      });
+
+      // Theme Color Swatches
+      document.querySelectorAll("#themeSwatches .theme-swatch-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.qrDarkColor = btn.dataset.dark;
+          state.qrLightColor = btn.dataset.light;
+          syncVisualPickersUI();
+          saveState();
+          renderDynamicQR();
+        });
+      });
+
+      const fileInput = document.getElementById("avatarFileInput");
+      fileInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            canvas.width = 400;
+            canvas.height = 400;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, 400, 400);
+            const s = Math.min(img.width, img.height);
+            ctx.drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 400, 400);
+            state.avatar = canvas.toDataURL("image/png");
+            saveState();
+            renderVisitorCard();
+            renderDynamicQR();
+            showToast("تم تحديث الصورة في البطاقة ووسط الـ QR وأيقونة التطبيق ✓");
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+        fileInput.value = "";
+      });
+
+      document.getElementById("avatarUploadBtn").addEventListener("click", () => fileInput.click());
+      document.getElementById("adminUploadBtn").addEventListener("click", () => fileInput.click());
+      document.getElementById("adminClearPhotoBtn").addEventListener("click", () => {
+        state.avatar = "";
+        saveState();
+        renderVisitorCard();
+        renderDynamicQR();
+        showToast("تم حذف الصورة");
+      });
+
+      document.getElementById("copyAdminLinkBtn").addEventListener("click", () => {
+        const adminUrl = window.location.href.split("?")[0].split("#")[0] + "?admin=1";
+        navigator.clipboard.writeText(adminUrl).then(() => showToast("تم نسخ رابط الإدارة الخاص بك ✓"));
+      });
+
+      document.getElementById("previewVisitorBtn").addEventListener("click", () => {
+        const visitorUrl = window.location.href.split("?")[0].split("#")[0];
+        window.open(visitorUrl, "_blank");
+      });
+
+      document.getElementById("addLinkBtn").addEventListener("click", () => {
+        collectAdminForm();
+        state.links.push({ platform: "instagram", title: "حساب جديد", url: "" });
+        populateAdminForm();
+      });
+
+      document.getElementById("saveAllBtn").addEventListener("click", () => {
+        collectAdminForm();
+        saveState();
+        renderVisitorCard();
+        renderDynamicQR();
+        showToast("تم حفظ التعديلات وتحديث بطاقة الـ QR ✓");
+      });
+
+      ["input", "change"].forEach(evt => {
+        document.getElementById("editPublicUrl").addEventListener(evt, e => {
+          state.publicUrl = e.target.value.trim();
+          saveState();
+          renderDynamicQR();
+        });
+        document.getElementById("editQrBannerText").addEventListener(evt, e => {
+          state.qrBannerText = e.target.value;
+          saveState();
+          renderDynamicQR();
+        });
+      });
+
+      document.getElementById("downloadPngBtn").addEventListener("click", () => {
+        const a = document.createElement("a");
+        a.download = "Ahmed_Bauomy_QR_Card.png";
+        a.href = document.getElementById("qrPosterCanvas").toDataURL("image/png");
+        a.click();
+      });
+
+      document.getElementById("exportHtmlBtn").addEventListener("click", () => {
+        collectAdminForm();
+        saveState();
+        let html = document.documentElement.outerHTML;
+        html = html.replace(/class="admin-mode"/g, "");
+        html = html.replace(/const DEFAULT_STATE = \{[\s\S]*?\n    \};/, `const DEFAULT_STATE = ${JSON.stringify(state)};`);
+        const blob = new Blob(["<!DOCTYPE html>\n" + html], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "index.html";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("تم تصدير ملف index.html النهائي شاملاً كل اختياراتك ✓");
+      });
+    }
+
+    async function syncRemoteConfigIfSet() {
+      if (!state.remoteJsonUrl) return;
+      try {
+        const res = await fetch(state.remoteJsonUrl, { cache: "no-store" });
+        if (res.ok) {
+          const remoteData = await res.json();
+          state = { ...state, ...remoteData };
+          renderVisitorCard();
+        }
+      } catch (e) {}
+    }
+
+    renderVisitorCard();
+    if (IS_ADMIN_SESSION && document.fonts) {
+      document.fonts.ready.then(() => renderDynamicQR());
+    }
+    syncRemoteConfigIfSet();
+  </script>
+</body>
+</html>
